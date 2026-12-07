@@ -1,8 +1,8 @@
 /* ============================================================================
    part-k.js - 'audree-trap' (all three versions, after 'night-contact-abuse'; own notes in each notes file):the story of Audree, 13, Kentucky (died 2024),
    told as three phones side by side: Roblox -> TikTok -> Discord. Each click brings in the next phone with the hand-off line
-   that moved her there; then the ultimatum; then what her mother says now.
-     click 1  TikTok phone      click 2  Discord phone      click 3  the ultimatum (phones fade)      click 4  what is left
+   that moved her there; then the ultimatum, with the help / allegations footer.
+     click 1  TikTok phone      click 2  Discord phone      click 3  the ultimatum (phones fade)
    The chats are ILLUSTRATIONS of the pattern with an invented child ("pixel_kid09"); they are not Audree's messages and the
    slide says so. No method of death, no shooter names, no real chat. Sources: CBS News (12 Jan 2026), WORLD (19 Nov 2026).
    Back undoes every build. Draws the end state when ctx.static (overview / presenter thumbnails).
@@ -167,9 +167,9 @@ addCss('ak-css', [
   '.ak-b.go span{font-weight:700;color:#ff9a9a}',
   /* the ultimatum, over the faded phones */
   '.ak-red{position:absolute;inset:0;background:radial-gradient(78% 72% at 50% 50%,rgba(150,10,20,.6),rgba(40,0,6,.45) 65%,rgba(0,0,0,0) 100%);opacity:0;transition:opacity .8s;pointer-events:none}',
-  '.ak.k3 .ak-red{opacity:1}.ak.k4 .ak-red{opacity:.7}',
+  '.ak.k3 .ak-red{opacity:1}',
   /* the ultimatum, drawn as a big Discord DM; its lines pop in one by one */
-  '.ak-ul{position:absolute;left:340px;width:1240px;top:210px;opacity:0;transform:scale(.94);transition:opacity .7s,transform .9s cubic-bezier(.3,1.3,.5,1);pointer-events:none}',
+  '.ak-ul{position:absolute;left:340px;width:1240px;top:176px;opacity:0;transform:scale(.94);transition:opacity .7s,transform .9s cubic-bezier(.3,1.3,.5,1);pointer-events:none}',
   '.ak-ul>small{display:block;margin-bottom:26px;text-align:center;font:700 26px/1 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:#ff8a8a}',
   '.ak-dw{border-radius:28px;overflow:hidden;background:#313338;box-shadow:0 0 0 2px rgba(255,255,255,.1),0 40px 120px rgba(0,0,0,.7),0 0 120px rgba(255,40,40,.25)}',
   '.ak-dh{display:flex;align-items:center;gap:20px;padding:20px 34px;background:#2b2d31;border-bottom:2px solid #1e1f22;color:#fff}',
@@ -180,34 +180,22 @@ addCss('ak-css', [
   '.ak-db{padding:34px 34px 30px;display:flex;flex-direction:column;gap:30px}',
   '.ak-dm{display:flex;gap:24px;align-items:flex-start;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .55s cubic-bezier(.3,1.4,.5,1)}',
   '.ak.k3 .ak-dm{opacity:1;transform:none;transition-delay:calc(var(--i) * 1.1s + .7s)}',
-  '.ak.k4 .ak-dm{opacity:1;transform:none}',
   '.ak-dm .nm{font:700 36px/1.1 var(--f-body)}.ak-dm time{margin-left:16px;font:400 24px/1 var(--f-body);color:#949ba4}',
   '.ak-dm p{margin:8px 0 0;font:400 46px/1.25 var(--f-body);color:#dbdee1}',
   '.ak-dm p+p{margin-top:6px}',
   '.ak-dm p .hot{font-weight:700;color:#fff;background:rgba(255,77,77,.28);border-radius:8px;padding:0 10px;box-shadow:0 0 0 3px rgba(255,77,77,.28)}',
   '.ak-di{margin:0 34px 34px;height:70px;border-radius:16px;background:#383a40;padding:0 26px;font:400 28px/70px var(--f-body);color:#6d6f78}',
   '.ak.rm .ak-dm{transition:none!important;transition-delay:0s!important}',
-  '.ak.k3 .ak-col{opacity:.12;filter:blur(3px);--tx:0px;--s:.96}.ak.k3 .ak-ar,.ak.k3 .ak-il{opacity:0}.ak.k4 .ak-il{opacity:0}',
+  '.ak.k3 .ak-col{opacity:.12;filter:blur(3px);--tx:0px;--s:.96}.ak.k3 .ak-ar,.ak.k3 .ak-il{opacity:0}',
   '.ak-il{transition:opacity .6s}',
-  '.ak.k4 .ak-col{opacity:.06}',
-  '.ak.k3 .ak-ul{opacity:1;transform:none}.ak.k4 .ak-ul{opacity:0;transform:scale(1.06)}',
-  /* what is left: three facts and her mother's advice */
-  '.ak-end{position:absolute;left:120px;right:120px;top:190px;opacity:0;transform:translateY(24px);transition:opacity .8s .2s,transform .9s .2s var(--ease);pointer-events:none}',
-  '.ak.k4 .ak-end{opacity:1;transform:none}',
-  '.ak-tl{display:flex;gap:34px;justify-content:center}',
-  '.ak-tile{flex:1;max-width:520px;padding:34px 30px 30px;border-radius:30px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);text-align:center}',
-  '.ak-tile b{display:block;font:600 190px/.95 var(--f-display);letter-spacing:-.03em;color:#fff}',
-  '.ak-tile.r b{color:#ff6b6b}',
-  '.ak-tile span{display:block;margin-top:18px;font:500 31px/1.25 var(--f-body);color:var(--ink2)}',
-  '.ak-q{margin-top:54px;text-align:center;font:italic 600 76px/1.1 var(--f-display);color:#fff}',
-  '.ak-q small{display:block;margin-top:18px;font:500 27px/1.2 var(--f-body);font-style:normal;color:var(--muted);letter-spacing:.02em}',
+  '.ak.k3 .ak-ul{opacity:1;transform:none}',
   '.ak-ft{position:absolute;left:120px;right:120px;bottom:104px;text-align:center;font:400 21px/1.4 var(--f-body);color:var(--muted);opacity:0;transition:opacity .8s .6s}',
-  '.ak.k4 .ak-ft{opacity:1}'
+  '.ak.k3 .ak-ft{opacity:1}'
 ]);
 
 Deck.insertSlide({
   after: 'night-contact-abuse', id: 'audree-trap', title: 'Audree: from a game to a trap', section: 'grooming',
-  tr: { type: 'fade', ms: 900 }, loop: false, calm: true, steps: 4,
+  tr: { type: 'fade', ms: 900 }, loop: false, calm: true, steps: 3,
   render: function (el, ctx) {
     var r = h('div', 'ak', el), kid = Deck.edition === 'child';   /* Child version (ages 10-12): no "suicide" on screen, and a tell-an-adult footer instead of the lawsuit */
     if (ctx.reduced) r.classList.add('rm');
@@ -242,19 +230,12 @@ Deck.insertSlide({
         '</div>' +
         '<div class="ak-di">Message @Kai_x</div>' +
       '</div>');
-    h('div', 'ak-end', r,
-      '<div class="ak-tl">' +
-        '<div class="ak-tile"><b>8</b><span>when she joined Roblox</span></div>' +
-        '<div class="ak-tile r"><b>ON</b><span>parental controls</span></div>' +
-        '<div class="ak-tile"><b>13</b><span>when she died' + (kid ? '' : ' by suicide') + '</span></div>' +
-      '</div>' +
-      '<div class="ak-q">&ldquo;Monitor as much as possible.&rdquo;<small>Jaimee Seitz, Audree&rsquo;s mother</small></div>');
     h('div', 'ak-ft', r, kid
       ? 'If anything online scares or upsets you, tell a trusted adult. Always, even if someone told you to keep it secret.'
       : 'Her mother is suing Roblox, Discord and TikTok; these are allegations. If you or your child are struggling, tell a trusted adult or call your local crisis line today.');
     var box = h('div', 'chips', r); SRC.forEach(function (u) { box.appendChild(Deck.sourceChip(u)); });
     el.__ak = r;
-    if (ctx.static) { for (var k = 0; k <= 4; k++) r.classList.add('k' + k); }
+    if (ctx.static) { for (var k = 0; k <= 3; k++) r.classList.add('k' + k); }
     else if (ctx.reduced) r.classList.add('k0');
   },
   enter: function (el, ctx) {
@@ -267,7 +248,7 @@ Deck.insertSlide({
 
 function set(r, k) {
   if (!r) return;
-  for (var n = 1; n <= 4; n++) r.classList.toggle('k' + n, k >= n);
+  for (var n = 1; n <= 3; n++) r.classList.toggle('k' + n, k >= n);
   r.classList.add('k0');
 }
 })();

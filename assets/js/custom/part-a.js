@@ -91,7 +91,8 @@ var CSS = [
 '.dp-card{position:absolute;left:1010px;top:40px;width:870px;height:610px;transform:scale(.8);transform-origin:0 0;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px var(--glass-b),var(--shadow)}',
 '.dp-card svg{position:absolute;left:0;top:0;width:870px;height:610px;overflow:visible}',
 /* #28: research paper on the left, the slide's three points as callouts coming out of it */
-'.pa28 .co-t{position:absolute;left:80px;top:44px;font:700 64px/1 var(--f-body);color:var(--ink);letter-spacing:-.01em}',
+'.pa28 .co-t{position:absolute;left:80px;top:24px;font:700 58px/1.28 var(--f-body);color:var(--ink);letter-spacing:-.01em;white-space:nowrap}',
+'.pa28 .co-t em{font:italic 800 1.4em/1 var(--f-display);color:#FFB020;padding:0 .06em;border-bottom:6px solid #FF4D4D;text-shadow:0 0 30px rgba(255,140,40,.75)}',
 '.pa28 .co{position:absolute;width:880px;padding:20px 32px;border-radius:28px;background:linear-gradient(180deg,#fbf8f1,#e9e4d8);color:#141a1e;font:500 27px/1.32 var(--f-body);',
 '  box-shadow:0 26px 60px -18px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.6);opacity:0;transform:scale(.4) translateX(-40px);transform-origin:0 70%;transition:opacity .35s ease,transform .55s cubic-bezier(.3,1.5,.5,1);z-index:6}',
 '.pa28 .co:before{content:"";position:absolute;left:-34px;top:62%;width:0;height:0;border-style:solid;border-width:20px 44px 20px 0;border-color:transparent #ece7dc transparent transparent;transform:translateY(-50%) rotate(14deg)}',
@@ -310,7 +311,7 @@ Deck.registerSlide('signs-of-addiction', {
     { x: 940, y: 850, t: 'This is the same reward loop involved in addictions to substances like <b>nicotine or cocaine</b>.' }
   ];
   function callouts() {
-    var h = '<div class="co-t">Dopamine Pathways</div>';
+    var h = '<div class="co-t">Device Addiction is <em>similar</em><br>to Drug Addiction</div>';
     CO.forEach(function (c, i) { h += '<div class="co" data-i="' + i + '" style="left:' + c.x + 'px;top:' + c.y + 'px"><p style="margin:0">' + c.t + '</p></div>'; });
     return h;
   }
@@ -320,7 +321,7 @@ Deck.registerSlide('signs-of-addiction', {
       var m = ctx.view.map, pic = m.e5, qr = m.e10242;
       // #28 layout: the study page large on the left, the three points come out of it as callouts (typed by part-c)
       if (m.e4) m.e4.style.display = 'none';
-      if (pic) { pic.style.left = '80px'; pic.style.top = '150px'; pic.style.width = '830px'; pic.style.height = '778px'; }
+      if (pic) { pic.style.left = '80px'; pic.style.top = '204px'; pic.style.width = '830px'; pic.style.height = '736px'; }
       if (qr) { qr.style.left = '1722px'; qr.style.top = '186px'; qr.style.width = '170px'; qr.style.height = '170px'; }
       var A = lane(250, 138, [[.1, 1, 22, 40], [.28, .95, 22, 40], [.46, 1, 22, 40], [.64, .95, 22, 40], [.82, 1, 22, 40]], 250);
       var B = lane(530, 150, [[.12, .45, 30, 90], [.3, 1.0, 40, 200]], 516);

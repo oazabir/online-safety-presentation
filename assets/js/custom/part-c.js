@@ -1569,13 +1569,13 @@ function kahfUrlEnter(u, ctx) {
     '.yr-big{font:600 157px/1.05 var(--f-display);letter-spacing:-.035em;margin:20px 0 3px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#f4ce8f}.yr-big small{font-size:.46em;letter-spacing:0}',
     '.yr-l .what{font-size:35px;font-weight:500;color:var(--ink)}.yr-l .who{font-size:21px;color:#adb9b8;margin-top:12px}',
     '.yr-rows{position:absolute;left:108px;top:614px;width:615px;display:flex;gap:44px}.yr-row{flex:1;border-top:1px solid #52605b;padding-top:19px}.yr-row b{display:block;font:600 61px/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--ink)}.yr-row span{display:block;margin-top:12px;font-size:24px;color:#bdc9c5;line-height:1.35}',
-    '.yr-lifetime{position:absolute;left:900px;top:300px;width:916px;padding-left:62px;border-left:1px solid #44544d;opacity:0;transform:translateX(90px);transition:opacity .7s ease,transform 1s cubic-bezier(.16,.9,.24,1)}',
+    '.yr-lifetime{position:absolute;left:900px;top:272px;width:916px;padding-left:62px;border-left:1px solid #44544d;opacity:0;transform:translateX(90px);transition:opacity .7s ease,transform 1s cubic-bezier(.16,.9,.24,1)}',
     '.yr.r1 .yr-lifetime,.yr.static .yr-lifetime,.yr.reduced .yr-lifetime{opacity:1;transform:none}',
     '.yr-lifetime::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:linear-gradient(#ff9c89,#ff6a55 60%,transparent);transform:scaleY(0);transform-origin:top;opacity:.9}',
     '.yr.r1 .yr-lifetime::before{animation:yr-line 1.3s cubic-bezier(.5,0,.2,1) .1s both}',
     '.yr.static .yr-lifetime::before,.yr.reduced .yr-lifetime::before{animation:none;transform:none;opacity:.35}',
     '@keyframes yr-line{0%{transform:scaleY(0);opacity:.95}70%{transform:scaleY(1);opacity:.95}100%{transform:scaleY(1);opacity:.35}}',
-    '.yr-lifetime .hd{font-size:23px;letter-spacing:.065em;text-transform:uppercase;color:#bac7c6;font-weight:600}',
+    '.yr-lifetime .hd{font-size:46px;line-height:1.2;letter-spacing:.035em;text-transform:uppercase;color:#bac7c6;font-weight:600;white-space:nowrap}.yr-lifetime .hd b{font-size:1.2em;font-weight:900;color:#fff;text-shadow:0 0 26px rgba(255,146,125,.75)}',
     '.yr-years{margin:13px 0 0;font:600 164px/.98 var(--f-display);letter-spacing:-.045em;color:#ff927d;font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:0 60%}.yr-years small{font:500 61px/1 var(--f-display);letter-spacing:-.025em;margin-left:18px}',
     '.yr-years i{font-style:normal}.yr-description{font-size:30px;margin:5px 0 0;color:var(--ink)}.yr-model{font-size:20px;color:#b8c7c1;margin-top:12px}',
     /* staged reveal of the right-hand panel: header, years slam, caption lines, pie, slice pull-out */
@@ -1717,7 +1717,7 @@ function kahfUrlEnter(u, ctx) {
           '<div class="yr-big rv" style="--d:.4s"><span class="n">' + (ctx.static || ctx.reduced ? '18' : '0') + '</span><small>h</small> <span class="m">' + (ctx.static || ctx.reduced ? '36' : '00') + '</span><small>m</small></div>' +
           '<div class="what rv" style="--d:.5s">every single week.</div><div class="who rv" style="--d:.5s">Average internet user, aged 16+</div></div>' +
         '<div class="yr-rows rv" style="--d:.7s"><div class="yr-row"><b>' + fmt(HY) + ' h</b><span>every year</span></div><div class="yr-row"><b>1 in 6</b><span>of your waking hours</span></div></div>' +
-        '<div class="yr-lifetime"><div class="hd st" style="--d:.15s">Zoom out to a 60-year life</div>' +
+        '<div class="yr-lifetime"><div class="hd st" style="--d:.15s">Zoom out to a <b>60-year</b> life</div>' +
           '<div class="yr-years yr-sw"><i class="v0">' + fmt(ONL_Y, 1) + '</i><i class="v1">' + fmt(TOT_Y, 1) + '</i><small>years</small></div>' +
           '<div class="yr-description st" style="--d:1.95s">of waking life spent online.</div>' +
           '<div class="yr-model yr-sw st" style="--d:2.15s"><span class="v0">All online media · modelled estimate</span><span class="v1">All internet use · modelled estimate</span></div>' +
@@ -1785,6 +1785,10 @@ Deck.registerSlide('dont-drug-kids', {
     var st = document.createElement('style'); st.id = 'pc110-css';
     st.textContent = [
       '.pc110{position:absolute;inset:0;pointer-events:none}',
+      /* picture + cross sit smaller and lower to leave room for the title; scale/translate leave `transform` free for the shake */
+      '.pc110-sc,.pc110 svg{scale:.85;translate:0 68px}.pc110 .shock{translate:0 68px}',
+      '.pc110-t{position:absolute;left:0;right:0;top:50px;margin:0;text-align:center;font:600 80px/1.15 var(--f-display);letter-spacing:-.02em;color:#fff;pointer-events:none}',
+      '.pc110-t em{font-style:italic;font-weight:800;color:#FFB020;text-shadow:0 0 30px rgba(255,140,40,.7)}',
       '.pc110-sc{position:absolute;left:474.9px;top:49px;width:982px;height:982px;border-radius:var(--radius);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .3s ease-out;box-shadow:var(--shadow);outline:1px solid var(--glass-b);outline-offset:-1px}',
       '.pc110-sc.on{opacity:1}.pc110-sc.inst{transition:none}',
       '.pc110-sc img{display:block;width:100%;height:100%;object-fit:cover}',
@@ -1849,6 +1853,7 @@ Deck.registerSlide('dont-drug-kids', {
     keepBase: true, steps: 3,
     render: function (el, ctx) {
       hide(ctx, ['e6', 'e7']);                             // the old amber ink strokes
+      ctx.view.els.style.scale = '.85'; ctx.view.els.style.translate = '0 68px';
       var u = 'pc110-' + (++uid) + '-';                    // unique svg ids: thumbnails + live slide coexist
       /* build 1: a hooded black-smoke entity massages the boy's neck while he types with an evil smile (Codex image) */
       var sc1 = h('div', 'pc110-sc', el, '<img src="media/child/entity-coach.webp?v=2" alt="A faceless hooded figure with glowing eyes, wrapped in black smoke, rubs the boy&rsquo;s neck while he leans into the computer, smiling and typing" draggable="false">');
@@ -1857,6 +1862,7 @@ Deck.registerSlide('dont-drug-kids', {
       el.__sc = sc; el.__sc1 = sc1;
       var r = h('div', 'pc110', el, '<div class="vig"></div>' + SVG.replace(/pc110-/g, u) + '<div class="shock"></div>');
       el.__r = r; el.__gen = 0;
+      h('h2', 'pc110-t', el, 'Do this one thing to prevent <em>80%</em> harm');
       if (ctx.static) { sc1.classList.add('on', 'inst'); sc.classList.add('on', 'inst'); r.classList.add('inst'); setAll(r, true); }
     },
     enter: function () {},
@@ -2050,7 +2056,7 @@ Deck.registerSlide('dont-drug-kids', {
     '.pcfl-sh{position:absolute;top:50%;left:50%;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.55);',
     '  transform:translate(-50%,-50%);transition:transform .7s var(--ease),opacity .7s var(--ease),z-index 0s .35s}',
     '.pcfl-sh img{display:block;width:100%;height:100%}',
-    '.pcfl-sh.ph{border-radius:22px;background:#f2f2f7}',
+    '.pcfl-sh.pcfl-ph{border-radius:22px;background:#f2f2f7}',
     '.pcfl-sh.bk{transform:translate(calc(-50% + var(--dx)),-50%) scale(.9);opacity:.55;z-index:1}',
     '.pcfl-sh.fr{transform:translate(calc(-50% + var(--dx)),-50%);opacity:1;z-index:2}',
     '.pcfl-hl{position:absolute;border-radius:10px;border:3px solid rgb(var(--c));box-shadow:0 0 0 2000px rgba(5,8,11,.42),0 0 26px rgba(var(--c),.8),inset 0 0 18px rgba(var(--c),.35);',
@@ -2126,7 +2132,7 @@ Deck.registerSlide('dont-drug-kids', {
           var hl = s.hl.map(function (b, i) {
             return b ? '<div class="pcfl-hl" data-k="' + (i + 1) + '" style="--c:' + FEAT[i].c + ';left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%"></div>' : '';
           }).join('');
-          return '<div class="pcfl-sh' + (s.ph ? ' ph' : '') + (a.shots.length > 1 ? (s.def ? ' fr' : ' bk') : '') + '" data-fs="' + s.fs.join(',') + '"' + (s.def ? ' data-def' : '') +
+          return '<div class="pcfl-sh' + (s.ph ? ' pcfl-ph' : '') + (a.shots.length > 1 ? (s.def ? ' fr' : ' bk') : '') + '" data-fs="' + s.fs.join(',') + '"' + (s.def ? ' data-def' : '') +
             ' style="width:' + s.w + 'px;height:' + s.h + 'px;--dx:' + s.dx + 'px"><img src="' + s.src + '" alt="' + a.nm + ' settings" draggable="false">' + hl + '</div>';
         }).join('');
         var rows = a.rows.map(function (t, i) {
@@ -3168,4 +3174,32 @@ Deck.registerSlide('persuasive-technology', {
     void r.offsetWidth; r.classList.add('go');
   }
 });
+})();
+
+/* ---------------------------------------------------------------- never-alone - hand-drawn arrow + warning beside the figure */
+(function () {
+  var css = [
+    '.na-note{position:absolute;inset:0;pointer-events:none}',
+    '.na-note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 8px rgba(0,0,0,.85))}',
+    '.na-note path{fill:none;stroke:#ff8a65;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}',
+    '.na-note p{position:absolute;left:1496px;top:196px;margin:0;white-space:nowrap;font:700 44px/1.3 var(--f-body);color:#ff9c7c;text-shadow:0 2px 14px rgba(0,0,0,.9)}',
+    '.na-note.go p{animation:na-in .8s cubic-bezier(.22,.8,.3,1) .9s both}',
+    '.na-note.go .a{animation:na-draw .7s ease-in-out 1.6s both}.na-note.go .b{animation:na-draw .3s ease-out 2.25s both}',
+    '@keyframes na-in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}',
+    '@keyframes na-draw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}'
+  ].join('\n');
+  if (!document.getElementById('pc-na-css')) { var st = document.createElement('style'); st.id = 'pc-na-css'; st.textContent = css; document.head.appendChild(st); }
+
+  Deck.registerSlide('never-alone', {
+    keepBase: true,
+    render: function (el, ctx) {
+      var you = Deck.edition === 'teen' || Deck.edition === 'child';
+      var r = document.createElement('div'); r.className = 'na-note' + (ctx.static || ctx.reduced ? '' : ' go');
+      r.innerHTML = '<p>Shaytan is there<br>to make ' + (you ? 'you' : 'your kid') + '<br>do harm and also<br>receive more harm</p>' +
+        '<svg viewBox="0 0 1920 1080" aria-hidden="true">' +
+        '<path class="a" pathLength="1" d="M1590 500 C1540 522 1490 532 1440 522 C1390 512 1350 470 1318 420"/>' +
+        '<path class="b" pathLength="1" d="M1316 478 L1316 418 L1370 436"/></svg>';
+      el.appendChild(r);
+    }
+  });
 })();
