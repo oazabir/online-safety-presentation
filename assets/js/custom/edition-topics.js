@@ -28,7 +28,7 @@ Object.keys(TOPIC).forEach(function (i) { Deck.topicEdits[i] = { from: TOPIC[i].
 var SUB = {
   0: ed === 'child' ? 'Where your hours really go' : null,
   1: ed === 'child' ? 'Endless feeds, videos and game design' : null,
-  2: 'Take back control: boring devices, safer games',
+  2: 'What hooks you, and how to choose safer games',
   4: 'Zones, safe browsers, apps, spotting scams'
 };
 /* ---- chapter intros: the list of what is coming, per version */
@@ -36,7 +36,7 @@ var ITEMS = {
   'why-intro': ed === 'child'
     ? ['Sneaky tactics to hook you', 'Videos made to hook you', 'Shorts, slowed down', 'How games are made addictive', 'Fortnite and Roblox', 'Two rules before any game']
     : ['Meet dopamine', 'Videos made to hook you', 'Shorts, slowed down', 'How games are made addictive', 'Fortnite and Roblox', 'Two rules before any game'],
-  'treat-intro': ['Three things that hook you', 'Go grey: take out the colour', 'Make devices boring', 'The most popular games', 'Choose safer games'],
+  'treat-intro': ['Three things that hook you', 'Choose safer games'],
   'protect-intro': ['Tech-free zones', 'Safe screen time', 'A safer browser', 'Apps that block harm', 'WhatsApp privacy', 'Spot the scam']
 };
 

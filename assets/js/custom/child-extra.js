@@ -20,7 +20,7 @@ function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
 function fh(v) { v = Math.round(v * 10) / 10; return v % 1 ? v.toFixed(1) : String(v); }
 
 /* ---------------------------------------------------------------- the child's own numbers (shared by the first two slides and hours-tiles) */
-var IMG_V = '?v=3';                           // bump when a picture in media/child/ is regenerated (browsers cache images)
+var IMG_V = '?v=4';                           // bump when a picture in media/child/ is regenerated (browsers cache images)
 var KID = { tv: 2, gm: 1 };
 var HOURS_PER_BOOK = 8;                       // a children's novel / short adult book, read at a relaxed pace
 function totals() {

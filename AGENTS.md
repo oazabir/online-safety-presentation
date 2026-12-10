@@ -36,6 +36,9 @@ assets/js/custom/part-j.js  "Spot the scam" (after `wa-privacy`): 5 HTML-drawn s
                             "verify you are human" page (`scam-fake-captcha`, ClickFix: Win+R, Ctrl+V, Enter played out), `scam-*`; each click
                             circles one warning sign, the last stamps SCAM and shows what to do instead
 assets/js/custom/part-k.js  `audree-trap` (all three versions, after `night-contact-abuse`): Audree's story as three phones (Roblox -> TikTok -> Discord), the ultimatum; illustrative chats, 3 clicks; the Child version drops the word "suicide" and the lawsuit line
+assets/js/custom/part-l.js  `meet-susan` (all three versions): Susan's and Alice's phones tilted towards each other; friendly chat plays
+                            by itself, then 4 clicks: private photo, "your turn", Alice sends one, the reveal (zipper face + background video).
+                            Private photos are never drawn (blurred tile); chat photos in `media/susan/` (Codex CLI)
 assets/js/custom/teen.js   Teen version: `Deck.only` = ids of the slides it shows (the rest are hidden); no-op for the Adult version
 assets/js/custom/child.js  Child version (ages 10-12, family session): same mechanism as teen.js, its own `Deck.only` list
 assets/js/custom/child-extra.js  slides that exist only in the Child version: `kid-screen-time` (TV/games sliders -> hours a month/year, shared via `Deck.hoursState`), `kid-books`, `kid-light`, `kid-sleep` (images: `media/child/`, made with the Codex CLI)

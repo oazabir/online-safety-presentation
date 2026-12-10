@@ -4,7 +4,7 @@
    keys (#n) are the original slide numbers used by the engine.
    Sections: 0 helpers/css . 1 removals + data patches . 2 typewriter slides (#28, #57)
              3 game headlines (#39-#43) . 4 Lost Screen Memorial scroll (#45) . 5 single picture (#55)
-             6 Meet Susan narrative (#58) . 7 auto-advance (#59) . 8 dimming (#56, #64) . 9 toggles (#71)
+             6 (Meet Susan: now part-l.js) . 7 auto-advance (#59) . 8 dimming (#56, #64) . 9 toggles (#71)
              10 website screenshots (#88 + scholar endorsements, #92) . 11 Kahf Kids hero (#97) . 12 chart line reveal (#106-109)
              13 closing video (#112) . 14 NEW WhatsApp privacy (after #97)
    ============================================================================ */
@@ -75,7 +75,6 @@ var CSS = [
 '.slide[data-slide="child-grooming"] .el[data-id=e1026] img{filter:brightness(.42) saturate(.85)}',
 '.slide[data-slide="kayleigh-haywood"] .el[data-id=e3] video{filter:brightness(.42) saturate(.8)}',
 '.pc-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,8,11,.82) 0%,rgba(3,8,11,.62) 45%,rgba(3,8,11,.12) 75%,rgba(3,8,11,0))}',
-'.slide[data-slide="meet-susan"] .el[data-id=e4] video{filter:brightness(.36) saturate(.7)}',
 '.slide[data-slide="night-contact-abuse"] .el[data-id=e5] img,.slide[data-slide="night-contact-abuse"] .el[data-id=e4097] img{transition:filter 1.2s var(--ease)}',
 '.slide.pc-dim[data-slide="night-contact-abuse"] .el[data-id=e5] img,.slide.pc-dim[data-slide="night-contact-abuse"] .el[data-id=e4097] img{filter:brightness(.32) saturate(.8)}',
 
@@ -208,48 +207,6 @@ var CSS = [
 '@keyframes pc-soc-ic{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}',
 '@media (prefers-reduced-motion:reduce){.pc-soc.go,.pc-soc.go .s{animation:none}}',
 
-/* Meet Susan */
-'.p58{position:absolute;inset:0;font-family:var(--f-body);color:#F4F1EA}',
-'.p58 .ttl{position:absolute;left:1060px;top:62px;font:700 66px/1 var(--f-mono);letter-spacing:-.01em}',
-'.p58 .ttl q{quotes:"\\201C" "\\201D"}',
-'.p58 .idc{position:absolute;left:1060px;top:160px;width:800px;border-radius:26px;background:rgba(10,16,20,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 70px -30px rgba(0,0,0,.9);backdrop-filter:blur(8px);padding:16px 26px}',
-'.p58 .row{position:relative;display:flex;align-items:center;gap:22px;padding:12px 0}',
-'.p58 .row+.row{border-top:1px dashed rgba(255,255,255,.18)}',
-'.p58 .av{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center}',
-'.p58 .av svg{width:56px;height:56px}',
-'.p58 .av.fake{background:radial-gradient(circle at 35% 30%,#ffc3dc,#e0569a);box-shadow:0 0 0 4px rgba(255,140,190,.35)}',
-'.p58 .av.real{background:radial-gradient(circle at 35% 30%,#5b6470,#1e252c);box-shadow:0 0 0 4px rgba(255,77,77,.55),0 0 30px rgba(255,77,77,.45)}',
-'.p58 .lb{font:800 18px/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}',
-'.p58 .fake+div .lb{color:#ff9ccc}.p58 .real+div .lb{color:#ff6b6b}',
-'.p58 .big{font:700 36px/1.1 var(--f-body)}.p58 .sm{font:500 24px/1.3 var(--f-body);color:#b9c4ca;margin-top:6px}',
-'.p58 .real+div .big{color:#ff8080}',
-'.p58 .stamp{position:absolute;right:-6px;top:-2px;padding:5px 16px;border:5px solid #ff4d4d;border-radius:12px;background:rgba(10,16,20,.55);font:900 40px/1 var(--f-body);letter-spacing:.12em;color:#ff4d4d;transform:rotate(-12deg);opacity:0;text-shadow:0 0 14px rgba(255,77,77,.5);box-shadow:0 0 22px rgba(255,77,77,.35),inset 0 0 14px rgba(255,77,77,.25)}',
-'.p58 .tl{position:absolute;left:1060px;top:478px;width:800px}',
-'.p58 .tl::before{content:"";position:absolute;left:31px;top:30px;bottom:40px;width:4px;border-radius:4px;background:linear-gradient(180deg,rgba(34,211,238,.7),rgba(255,176,32,.7) 60%,rgba(255,77,77,.9));transform-origin:50% 0;transform:scaleY(var(--tl,0));transition:transform 1.4s var(--ease)}',
-'.p58 .bt{position:relative;display:flex;gap:22px;align-items:flex-start;min-height:132px;opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}',
-'.p58 .bt.on{opacity:1;transform:none}',
-'.p58 .ic{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#0c1418;box-shadow:inset 0 0 0 3px var(--c),0 0 24px rgba(var(--cr),.45)}',
-'.p58 .ic svg{width:34px;height:34px}',
-'.p58 .bt p{margin:4px 0 0;font:500 30px/1.28 var(--f-body);color:#d9dfe2}',
-'.p58 .bt p b{display:block;font-weight:800;font-size:34px;color:#fff;margin-bottom:2px}',
-'.p58 .bt.warn p b{color:#ff6b6b}',
-'.p58 .bt.warn .ic{animation:pc-pulse 1.6s ease-in-out infinite}',
-'@keyframes pc-pulse{0%,100%{box-shadow:inset 0 0 0 3px var(--c),0 0 18px rgba(var(--cr),.4)}50%{box-shadow:inset 0 0 0 3px var(--c),0 0 46px rgba(var(--cr),.95)}}',
-'.p58 .lnk{position:absolute;left:300px;top:690px;width:720px;height:330px;opacity:0;transition:opacity .9s ease}',
-'.p58 .lnk.on{opacity:1}',
-'.p58 .nd{position:absolute;top:40px;width:200px;text-align:center}',
-'.p58 .nd .av{margin:0 auto 14px;width:116px;height:116px}.p58 .nd .av svg{width:74px;height:74px}',
-'.p58 .nd b{display:block;font:800 32px/1.1 var(--f-body)}.p58 .nd span{display:block;margin-top:6px;font:500 23px/1.25 var(--f-body);color:#b9c4ca}',
-'.p58 .wire{position:absolute;left:190px;top:96px;width:340px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 10px,transparent 10px 20px)}',
-'.p58 .msg{position:absolute;top:-17px;width:40px;height:40px;margin-left:-20px;border-radius:12px 12px 12px 4px;display:grid;place-items:center;animation:pc-msg var(--t) linear infinite;animation-delay:var(--d)}',
-'.p58 .msg.l{background:#e0569a;box-shadow:0 0 18px rgba(255,120,180,.8)}.p58 .msg.r{background:#22a5c0;box-shadow:0 0 18px rgba(34,211,238,.8);animation-name:pc-msgr;border-radius:12px 12px 4px 12px}',
-'.p58 .msg svg{width:24px;height:24px}',
-'@keyframes pc-msg{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}',
-'@keyframes pc-msgr{0%{left:100%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:0;opacity:0}}',
-'.p58 .lnk.hot .wire{background:repeating-linear-gradient(90deg,rgba(255,77,77,.8) 0 10px,transparent 10px 20px)}',
-'.p58 .lnk.hot .msg{--t:1.4s!important}',
-'.p58 .wl{position:absolute;left:190px;top:128px;width:340px;text-align:center;font:600 21px/1.3 var(--f-body);color:#b9c4ca;letter-spacing:.06em;text-transform:uppercase}',
-'.p58 .fin{opacity:0;transition:opacity .6s}.p58 .fin.on{opacity:1}',
 
 /* #51 "Don't drug your kids with device" */
 '.pc51{position:absolute;left:930px;top:50%;width:900px;transform:translateY(-50%);color:#F4F1EA;text-shadow:0 4px 30px rgba(0,0,0,.6)}',
@@ -276,7 +233,7 @@ var CSS = [
 '@keyframes pc51-on{0%{box-shadow:inset 0 0 0 4px rgba(34,211,238,.15);background:transparent}20%{box-shadow:inset 0 0 0 4px rgba(34,211,238,.85),0 0 60px rgba(34,211,238,.45)}30%{box-shadow:inset 0 0 0 4px rgba(34,211,238,.2)}45%{box-shadow:inset 0 0 0 4px rgba(34,211,238,.85),0 0 60px rgba(34,211,238,.45),inset 0 0 40px rgba(34,211,238,.25);background:linear-gradient(180deg,rgba(34,211,238,.20),rgba(34,211,238,.06))}}',
 '@keyframes pc51-glow{0%,100%{opacity:1}50%{opacity:.82}}',
 
-'@media (prefers-reduced-motion:reduce){.pc-hl *,.pc-q *,.p58 *,.pc51 *{animation:none!important;transition:none!important}}'
+'@media (prefers-reduced-motion:reduce){.pc-hl *,.pc-q *,.pc51 *{animation:none!important;transition:none!important}}'
 ].join('\n');
 (function () { if (document.getElementById('part-c-css')) return; var st = document.createElement('style'); st.id = 'part-c-css'; st.textContent = CSS; document.head.appendChild(st); })();
 
@@ -448,6 +405,10 @@ D.slides.forEach(function (s) {
     if (e.id !== 'e11' && e.id !== 'e12') return;
     e.w = 41.5; e.paras.forEach(function (p) { p.runs.forEach(function (r) { r.sz = 40; }); });
     e.y = e.id === 'e11' ? 37 : 50;
+    if (e.id === 'e12' && e.paras[0]) {      // story text (røped: spelled so filters don't trip on it, as before)
+      var r0 = e.paras[0].runs[0];
+      e.paras[0].runs = [Object.assign({}, r0, { t: 'Two weeks later, Kayleigh met with Luke at his apartment, where she was given substantial amounts of alcohol and assaulted. Luke\u2019s neighbour came, røped and killed her.' })];
+    }
   });
 });
 
@@ -506,8 +467,6 @@ if (byId['knife-vs-phone']) {
 }
 // #28 (slide 20): all text auto-types, no click builds
 if (byId['dopamine-pathways']) byId['dopamine-pathways'].steps = [];
-// #58 (slide 44): new narrative builds replace the paragraph wipes
-if (byId['meet-susan']) byId['meet-susan'].steps = [{ auto: 1, fx: [{ ids: ['e4'], t: 0, d: 0, do: 'play' }] }];
 
 /* ---------------------------------------------------------------- 2. typewriter slides */
 /* #28 slide 20 - the three points pop out of the study page as speech bubbles, one by one, and type themselves out */
@@ -740,81 +699,7 @@ Deck.registerSlide('lost-screen-memorial', {
 /* ---------------------------------------------------------------- 5. #55 slide 41 - heading + picture only */
 Deck.registerSlide('knife-vs-phone', { keepBase: true, loop: 'embers', render: function () {}, enter: function () {} });
 
-/* ---------------------------------------------------------------- 6. #58 slide 44 - Meet "Susan" */
-var IC = {
-  girl: '<svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#fff"/><path d="M18 26c-2-14 7-20 14-20s16 6 14 20c-3-7-8-10-14-10s-11 3-14 10z" fill="#7a2b55"/><path d="M12 58c2-12 10-18 20-18s18 6 20 18z" fill="#fff"/></svg>',
-  man: '<svg viewBox="0 0 64 64"><circle cx="32" cy="23" r="12" fill="#cfd6dc"/><path d="M21 19c1-8 6-11 11-11s10 3 11 11c-3-3-6-4-11-4s-8 1-11 4z" fill="#8a949c"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19z" fill="#cfd6dc"/></svg>',
-  chat: '<svg viewBox="0 0 34 34"><path d="M5 7h24a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linejoin="round"/></svg>',
-  cam: '<svg viewBox="0 0 34 34"><rect x="3" y="9" width="28" height="19" rx="4" fill="none" stroke="#FFB020" stroke-width="2.6"/><path d="M12 9l2-4h6l2 4" fill="none" stroke="#FFB020" stroke-width="2.6" stroke-linejoin="round"/><circle cx="17" cy="18.5" r="5" fill="none" stroke="#FFB020" stroke-width="2.6"/></svg>',
-  swap: '<svg viewBox="0 0 34 34" fill="none" stroke="#FF8A4C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h22l-5-5M29 22H7l5 5"/></svg>',
-  warn: '<svg viewBox="0 0 34 34"><path d="M17 4 31 29H3z" fill="none" stroke="#FF4D4D" stroke-width="2.8" stroke-linejoin="round"/><path d="M17 13v8" stroke="#FF4D4D" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="25" r="1.8" fill="#FF4D4D"/></svg>',
-  msg: '<svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h10M5 16h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
-};
-Deck.registerSlide('meet-susan', {
-  keepBase: true, calm: true, steps: 1,
-  render: function (el, ctx) {
-    hide(ctx, ['e5', 'e6', 'e7']);
-    var r = h('div', 'p58', el);
-    r.innerHTML =
-      '<div class="ttl">Meet <q>Susan</q></div>' +
-      '<div class="idc">' +
-        '<div class="row r1"><div class="av fake">' + IC.girl + '</div><div><div class="lb">What Alice sees</div><div class="big">Susan, 15-year-old girl</div><div class="sm">Friendly. Funny. &ldquo;Just like me.&rdquo;</div></div><div class="stamp">FAKE</div></div>' +
-        '<div class="row r2"><div class="av real">' + IC.man + '</div><div><div class="lb">The truth</div><div class="big">A 42-year-old man</div><div class="sm">posing as a 15-year-old girl online</div></div></div>' +
-      '</div>' +
-      '<div class="tl">' +
-        '<div class="bt" style="--c:#22D3EE;--cr:34,211,238"><div class="ic">' + IC.chat + '</div><p><b>Chats with Alice, 12</b>They become &ldquo;intimate friends&rdquo;.</p></div>' +
-        '<div class="bt" style="--c:#FFB020;--cr:255,176,32"><div class="ic">' + IC.cam + '</div><p><b>Sends &ldquo;intimate&rdquo; pictures</b>taken from another girl.</p></div>' +
-        '<div class="bt" style="--c:#FF8A4C;--cr:255,138,76"><div class="ic">' + IC.swap + '</div><p><b>Asks Alice to send some too</b>Alice did.</p></div>' +
-        '<div class="bt warn" style="--c:#FF4D4D;--cr:255,77,77"><div class="ic">' + IC.warn + '</div><p><b>Now Susan starts grooming&hellip;</b>(Alice is receiving messages from Susan)</p></div>' +
-      '</div>' +
-      '<div class="lnk">' +
-        '<div class="nd" style="left:0"><div class="av real">' + IC.man + '</div><b>&ldquo;Susan&rdquo;</b><span>says 15<br>really 42</span></div>' +
-        '<div class="wire">' +
-          '<div class="msg l" style="--t:3.2s;--d:0s">' + IC.msg + '</div><div class="msg l" style="--t:3.2s;--d:-1.6s">' + IC.msg + '</div>' +
-          '<div class="msg r" style="--t:3.8s;--d:-.9s">' + IC.msg + '</div></div>' +
-        '<div class="wl">messages every day</div>' +
-        '<div class="nd" style="left:520px"><div class="av fake">' + IC.girl + '</div><b>Alice</b><span>12 years old</span></div>' +
-      '</div>';
-    var q = function (s) { return r.querySelector(s); };
-    var parts = { r1: q('.r1'), r2: q('.r2'), stamp: q('.stamp'), tl: q('.tl'), bts: r.querySelectorAll('.bt'), lnk: q('.lnk'), ttl: q('.ttl'), idc: q('.idc') };
-    el.__p58 = parts;
-    if (ctx.static) set58(parts, 4, true);
-  },
-  enter: function (el, ctx) {
-    var p = el.__p58; if (!p) return;
-    var built = ctx.view.k >= 1 || cameBack || ctx.reduced;
-    if (built) { set58(p, ctx.view.k >= 1 ? 4 : 3, true); return; }
-    set58(p, -1, true);
-    var tok = p.tok = (p.tok || 0) + 1;                    // a click (step) invalidates the remaining intro timers
-    var t = function (ms, fn) { ctx.timeout(function () { if (p.tok === tok) fn(); }, ms); };
-    var chars = twPrep(p.ttl); twSet(chars, 0); p.ttl.style.opacity = 1;
-    var alive = true; ctx.onLeave(function () { alive = false; });
-    t(150, function () { twRun(chars, 700, function () { return alive; }); });
-    t(1000, function () { fadeIn(p.idc); p.r2.style.display = 'none'; });
-    t(2600, function () {
-      p.r2.style.display = ''; p.r2.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'ease-out' });
-    });
-    t(3200, function () { p.stamp.animate([{ opacity: 0, transform: 'rotate(-12deg) scale(2.4)' }, { opacity: 1, transform: 'rotate(-12deg) scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' }); });
-    t(4300, function () { p.tl.style.setProperty('--tl', .25); p.bts[0].classList.add('on'); p.lnk.classList.add('on'); });
-    t(6300, function () { p.tl.style.setProperty('--tl', .55); p.bts[1].classList.add('on'); });
-    t(8300, function () { p.tl.style.setProperty('--tl', .8); p.bts[2].classList.add('on'); });
-  },
-  step: function (el, i, ctx) { var p = el.__p58; if (p) { p.tok = (p.tok || 0) + 1; set58(p, 4, false); } },
-  unstep: function (el, i, ctx) { var p = el.__p58; if (p) { p.tok = (p.tok || 0) + 1; set58(p, 3, false); } }
-});
-function fadeIn(n) { n.style.opacity = 1; n.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.25,1)' }); }
-/** k: -1 nothing shown yet, 3 = everything before the click, 4 = final */
-function set58(p, k, instant) {
-  var on = k >= 3;
-  p.ttl.style.opacity = k >= 0 || on ? 1 : 0;
-  if (on && p.ttl.__tw) twSet(p.ttl.__tw, p.ttl.__tw.length);
-  p.idc.style.opacity = on ? 1 : 0; p.r2.style.display = '';
-  if (on) { p.stamp.getAnimations().forEach(function (a) { a.cancel(); }); p.stamp.style.opacity = 1; } else p.stamp.style.opacity = 0;
-  p.lnk.classList.toggle('on', on); p.lnk.classList.toggle('hot', k >= 4);
-  for (var i = 0; i < 4; i++) p.bts[i].classList.toggle('on', i < 3 ? on : k >= 4);
-  p.tl.style.setProperty('--tl', k >= 4 ? 1 : on ? .8 : 0);
-  if (instant) [p.tl].concat(Array.prototype.slice.call(p.bts)).forEach(function (n) { n.style.transition = 'none'; void n.offsetWidth; n.style.transition = ''; });
-}
+/* ---------------------------------------------------------------- 6. #58 Meet "Susan": moved to part-l.js (two-phone chat) */
 
 /* ---------------------------------------------------------------- 7. #59 slide 45 - move on when the chat ends */
 hook('susan-tricked', {
@@ -3183,6 +3068,7 @@ Deck.registerSlide('persuasive-technology', {
     '.na-note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 8px rgba(0,0,0,.85))}',
     '.na-note path{fill:none;stroke:#ff8a65;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}',
     '.na-note p{position:absolute;left:1496px;top:196px;margin:0;white-space:nowrap;font:700 44px/1.3 var(--f-body);color:#ff9c7c;text-shadow:0 2px 14px rgba(0,0,0,.9)}',
+    '.na-note p.you{top:150px;font-size:38px;line-height:1.25}',
     '.na-note.go p{animation:na-in .8s cubic-bezier(.22,.8,.3,1) .9s both}',
     '.na-note.go .a{animation:na-draw .7s ease-in-out 1.6s both}.na-note.go .b{animation:na-draw .3s ease-out 2.25s both}',
     '@keyframes na-in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}',
@@ -3190,12 +3076,18 @@ Deck.registerSlide('persuasive-technology', {
   ].join('\n');
   if (!document.getElementById('pc-na-css')) { var st = document.createElement('style'); st.id = 'pc-na-css'; st.textContent = css; document.head.appendChild(st); }
 
+  window.DECK_DATA.slides.forEach(function (s) {   // night-time version of the picture (Codex edit of image104.webp): only the monitor lights the room
+    if (s.id !== 'never-alone') return;
+    s.els.forEach(function (e) { if (e.src === 'media/image104.webp') e.src = 'media/never-alone-night.webp'; });
+  });
   Deck.registerSlide('never-alone', {
     keepBase: true,
     render: function (el, ctx) {
       var you = Deck.edition === 'teen' || Deck.edition === 'child';
       var r = document.createElement('div'); r.className = 'na-note' + (ctx.static || ctx.reduced ? '' : ' go');
-      r.innerHTML = '<p>Shaytan is there<br>to make ' + (you ? 'you' : 'your kid') + '<br>do harm and also<br>receive more harm</p>' +
+      r.innerHTML = (you
+        ? '<p class="you">Shaytan is there<br>to make you do<br>more harm to others,<br>and also make<br>other people<br>harm you more</p>'
+        : '<p>Shaytan is there<br>to make your kid<br>do harm and also<br>receive more harm</p>') +
         '<svg viewBox="0 0 1920 1080" aria-hidden="true">' +
         '<path class="a" pathLength="1" d="M1590 500 C1540 522 1490 532 1440 522 C1390 512 1350 470 1318 420"/>' +
         '<path class="b" pathLength="1" d="M1316 478 L1316 418 L1370 436"/></svg>';

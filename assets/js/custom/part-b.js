@@ -495,7 +495,6 @@ function parkCaret(n, textId, curId, delay, extra) {
 }
 parkCaret('child-grooming', 'e3', 'e4', 900);
 add('child-grooming', { loop: ['scan', 'embers'] });  // the parked original cursor is the caret here
-parkCaret('meet-susan', 'e5', 'e7', 900);
 
 /* ---------------------------------------------------------------- register */
 Object.keys(reg).forEach(function (n) { Deck.registerSlide(n, compose(reg[n])); });
