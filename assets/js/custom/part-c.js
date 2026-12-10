@@ -1695,7 +1695,14 @@ Deck.registerSlide('dont-drug-kids', {
       '@keyframes pc110-pulse{0%,100%{opacity:.4}50%{opacity:.15}}',
       '@keyframes pc110-vig{0%,100%{opacity:1}50%{opacity:.55}}',
       '@keyframes pc110-ring{0%{opacity:1;transform:scale(.15)}100%{opacity:0;transform:scale(3.2)}}',
-      '@media (prefers-reduced-motion:reduce){.pc110 .glow,.pc110 .vig{animation:none!important}}'
+      '@media (prefers-reduced-motion:reduce){.pc110 .glow,.pc110 .vig{animation:none!important}}',
+      /* Shaytan's whispers (build 1): letters fly out of the figure's mouth like smoke, form a sentence, hold 2 s, blow away; next sentence */
+      '.pc110-w{position:absolute;inset:0;pointer-events:none;overflow:visible}',
+      '.pc110-w .wh{position:absolute;white-space:nowrap;font:italic 500 54px/1 var(--f-display);letter-spacing:.01em;color:#ece8ff;',
+      '  text-shadow:0 0 8px rgba(190,170,255,.95),0 0 26px rgba(120,70,230,.85),0 0 60px rgba(90,40,200,.6)}',
+      '.pc110-w .bg{position:absolute;left:-60px;right:-60px;top:-34px;bottom:-34px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,3,16,.8),rgba(6,3,16,.5) 55%,transparent);opacity:0}',
+      '.pc110-w .c{position:relative;display:inline-block;white-space:pre;will-change:transform,opacity,filter}',
+      '.pc110-w .pf{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(closest-side,rgba(170,150,230,.55),rgba(90,70,160,.25) 60%,transparent);filter:blur(6px);opacity:0}'
     ].join('\n');
     document.head.appendChild(st);
   }
@@ -1733,6 +1740,53 @@ Deck.registerSlide('dont-drug-kids', {
     var k = [0, 1, -1, .7, -.5, .3, 0].map(function (f, i) { return { transform: 'translate(' + (f * amp) + 'px,' + ((i % 2 ? -.6 : .6) * f * amp) + 'px)' }; });
     nodes.forEach(function (n) { if (n) n.animate(k, { duration: 380, easing: 'ease-out' }); });
   }
+  /* Shaytan's whispers on build 1: each sentence leaves the figure's mouth as smoke, letter by letter, flies to its place above the
+     boy's head, holds 2 s, blows away, and the next one comes (round and round while the build is on screen). */
+  var WHISPERS = ['Why study? Play games now', 'Send a message to Fatima', 'Go to this @\u00a3%$ website', 'Ask AI how to commit \u2026'];
+  var MOUTH = [1132, 362], SAY = [905, 262];            /* stage px: the figure's mouth, the centre of the sentence */
+  function whispers(el) { return { r: h('div', 'pc110-w', el), gen: 0, anims: [] }; }
+  function whisper(el, ctx, on) {
+    var W = el.__w; if (!W) return; var g = ++W.gen;
+    W.anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); W.anims = []; W.r.innerHTML = '';
+    if (!on || ctx.static) return;
+    var anim = function (n, k, o) { var a = n.animate(k, o); W.anims.push(a); return a; };
+    var at = function (ms, fn) { ctx.timeout(function () { if (W.gen === g) fn(); }, ms); };
+    function say(i) {
+      if (W.gen !== g) return;
+      W.r.innerHTML = '';
+      var line = h('div', 'wh', W.r, '<i class="bg"></i>' + Array.prototype.map.call(WHISPERS[i % WHISPERS.length], function (c) {
+        return '<span class="c">' + c.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join(''));
+      line.style.left = (SAY[0] - line.offsetWidth / 2) + 'px'; line.style.top = (SAY[1] - line.offsetHeight / 2) + 'px';
+      var cs = line.querySelectorAll('.c'), n = cs.length, step = 42, fly = 1200;
+      anim(line.querySelector('.bg'), [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 300, fill: 'forwards' });
+      Array.prototype.forEach.call(cs, function (c, k) {
+        var dx = MOUTH[0] - (parseFloat(line.style.left) + c.offsetLeft + c.offsetWidth / 2), dy = MOUTH[1] - (parseFloat(line.style.top) + c.offsetHeight / 2);
+        var curl = (Math.random() - .5) * 120, rise = -40 - Math.random() * 60;
+        if (ctx.reduced) { anim(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: k * 15, fill: 'both' }); return; }
+        anim(c, [
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.2) rotate(' + (curl / 3) + 'deg)', opacity: 0, filter: 'blur(10px)' },
+          { transform: 'translate(' + (dx * .5 + curl) + 'px,' + (dy * .5 + rise) + 'px) scale(1.5) rotate(' + (-curl / 6) + 'deg)', opacity: .55, filter: 'blur(7px)', offset: .45 },
+          { transform: 'none', opacity: 1, filter: 'blur(0px)' }
+        ], { duration: fly, delay: k * step, easing: 'cubic-bezier(.25,.6,.3,1)', fill: 'both' });
+        if (k % 3 === 0) {                                 /* a puff of smoke from the mouth as the letters leave */
+          var pf = h('i', 'pf', W.r); pf.style.left = MOUTH[0] + 'px'; pf.style.top = MOUTH[1] + 'px';
+          anim(pf, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: .9, transform: 'scale(.9)', offset: .25 },
+            { opacity: 0, transform: 'translate(' + (-dx * .25 - 40) + 'px,' + (-30 - Math.random() * 40) + 'px) scale(2.2)' }], { duration: 1500, delay: k * step, easing: 'ease-out', fill: 'both' });
+        }
+      });
+      var formed = (n - 1) * step + fly, hold = 2000;
+      at(formed + hold, function () {                     /* blow away: each letter drifts up and dissolves */
+        Array.prototype.forEach.call(cs, function (c, k) {
+          anim(c, [{ transform: 'none', opacity: 1, filter: 'blur(0px)' },
+            { transform: 'translate(' + ((Math.random() - .3) * 70) + 'px,' + (-30 - Math.random() * 50) + 'px) scale(1.4)', opacity: 0, filter: 'blur(9px)' }],
+            { duration: 900, delay: k * 18, easing: 'ease-in', fill: 'forwards' });
+        });
+        anim(line.querySelector('.bg'), [{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 200, fill: 'forwards' });
+      });
+      at(formed + hold + 900 + n * 18 + 400, function () { say(i + 1); });
+    }
+    at(700, function () { say(0); });
+  }
   if (byId['remember-this']) byId['remember-this'].steps = [];                    // the cross is now one custom build, not the two ink wipes
   Deck.registerSlide('remember-this', {
     keepBase: true, steps: 3,
@@ -1745,6 +1799,7 @@ Deck.registerSlide('dont-drug-kids', {
       /* build 2: the same scene, a hacker's hand reaches out of the monitor and the boy flinches away (Codex image) */
       var sc = h('div', 'pc110-sc', el, '<img src="media/child/hand-monitor.webp?v=3" alt="A black-gloved hand reaches out of the monitor towards the boy, who leans away in fright" draggable="false">');
       el.__sc = sc; el.__sc1 = sc1;
+      el.__w = whispers(el);
       var r = h('div', 'pc110', el, '<div class="vig"></div>' + SVG.replace(/pc110-/g, u) + '<div class="shock"></div>');
       el.__r = r; el.__gen = 0;
       h('h2', 'pc110-t', el, 'Do this one thing to prevent <em>80%</em> harm');
@@ -1755,6 +1810,7 @@ Deck.registerSlide('dont-drug-kids', {
       var r = el.__r, sc = el.__sc, sc1 = el.__sc1; if (!r) return;
       if (i === 1 || i === 2) {                              // 1: the entity at his neck, 2: the hand out of the monitor
         var pic = i === 1 ? sc1 : sc;
+        whisper(el, ctx, i === 1);
         if (ctx.reduced || cameBack) { pic.classList.add('inst', 'on'); void pic.offsetWidth; pic.classList.remove('inst'); return; }
         pic.classList.remove('inst'); pic.classList.add('on'); if (i === 2) shake(ctx, [ctx.view.els, pic], 12); return;
       }
@@ -1770,10 +1826,10 @@ Deck.registerSlide('dont-drug-kids', {
       at(620, function () { r.classList.add('a2'); });
       at(1000, function () { r.classList.add('i2', 'live', 'boom'); shake(ctx, nodes, 18); });
     },
-    unstep: function (el, i) {
+    unstep: function (el, i, ctx) {
       var r = el.__r; if (!r) return; el.__gen++;
-      if (i === 1) { el.__sc1.classList.remove('on'); return; }   // back to the boy at the desk
-      if (i === 2) { el.__sc.classList.remove('on'); return; }    // back to the entity
+      if (i === 1) { el.__sc1.classList.remove('on'); whisper(el, ctx, false); return; }   // back to the boy at the desk
+      if (i === 2) { el.__sc.classList.remove('on'); whisper(el, ctx, true); return; }    // back to the entity: the whispers start again
       r.classList.add('inst'); setAll(r, false); r.classList.remove('live', 'boom'); void r.offsetWidth; r.classList.remove('inst');
     }
   });

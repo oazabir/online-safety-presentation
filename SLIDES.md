@@ -92,23 +92,31 @@ use it; `—` marks slides that were added after the conversion.
 | 79 | `kahf-kids-app` | protect | 97 | — | — |
 | 80 | `kid-google` | protect | — | — | — |
 | 81 | `wa-privacy` | protect | — | 52 | 46 |
-| 82 | `scam-parcel-sms` | protect | — | 53 | 47 |
-| 83 | `scam-hi-mum` | protect | — | 54 | 48 |
-| 84 | `scam-roblox-email` | protect | — | 55 | 49 |
-| 85 | `scam-whatsapp-code` | protect | — | 56 | 50 |
-| 86 | `scam-netflix-email` | protect | — | 57 | 51 |
-| 87 | `scam-fake-captcha` | protect | — | 58 | 52 |
+| 82 | `scam-parcel-sms` | protect | — | — | — |
+| 83 | `scam-hi-mum` | protect | — | — | — |
+| 84 | `scam-roblox-email` | protect | — | — | — |
+| 85 | `scam-whatsapp-code` | protect | — | — | — |
+| 86 | `scam-netflix-email` | protect | — | — | — |
+| ★ | `yscam-dad-new-number` | protect | — | 53 | 47 |
+| ★ | `yscam-free-prize-sms` | protect | — | 54 | 48 |
+| ★ | `yscam-vote-for-me` | protect | — | 55 | 49 |
+| ★ | `yscam-stranger-dm` | protect | — | 56 | 50 |
+| ★ | `yscam-easy-money` | protect | — | 57 | 51 |
+| ★ | `yscam-game-login-email` | protect | — | 58 | 52 |
+| 87 | `scam-fake-captcha` | protect | — | 59 | 53 |
 | 88 | `safety-checklist` | protect | 105 | — | — |
 | 89 | `trends-intro` | evidence | — | — | — |
 | 90 | `depression-chart` | evidence | 106 | — | — |
 | 91 | `self-harm-chart` | evidence | 107 | — | — |
 | 92 | `suicide-rate-chart` | evidence | 108 | — | — |
 | 93 | `suicide-rate-social-apps` | evidence | 109 | — | — |
-| 94 | `remember-this` | evidence | 110 | 59 | 53 |
-| 95 | `tahrim-66-6` | evidence | — | 60 | — |
+| 94 | `remember-this` | evidence | 110 | 60 | 54 |
+| 95 | `tahrim-66-6` | evidence | — | 61 | — |
 | 96 | `closing` | evidence | 112 | — | — |
 
 Hidden (kept in the deck, not shown when presenting, no number): `kahf-browser-new-tab` (PowerPoint #93, was 66; set in part-c.js).
+
+Teen and Child only (★ above: hidden in the Adult version, `young: true` in part-j.js): the six `yscam-*` "spot the scam" slides, made for children and teens. The five adult `scam-*` slides before them are Adult only; `scam-fake-captcha` is in all three versions.
 
 Removed: `device-vs-drug-addiction` (PowerPoint #27, the "Device addiction vs Drug Addiction" split screen; replaced by the three dopamine slides in part-g.js).
 

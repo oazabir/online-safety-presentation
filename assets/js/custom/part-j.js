@@ -9,6 +9,14 @@
                            first 4 clicks play the visitor's part (tick the box, Win+R, Ctrl+V, Enter: "Verified"), then
                            5 clicks reveal what went wrong: the jobs, the hidden clipboard command, the Run box, its hidden
                            start, and the PowerShell theft
+   Teen and Child versions (young: true, hidden in the Adult version), before the fake check, which all versions show:
+     'yscam-dad-new-number'   SMS: "Hi, it's Dad, new number", wants a photo of Mum's bank card, "don't tell Mum"
+     'yscam-free-prize-sms'   SMS: "you won a PS5", pay £1.99 delivery through a look-alike link
+     'yscam-vote-for-me'      WhatsApp: a friend's stolen account asks you to "vote" in a maths competition (number + code = your account)
+     'yscam-stranger-dm'      WhatsApp: a friendly stranger (compliments, age and school, gift, Snapchat, secret); stamped DANGER
+     'yscam-easy-money'       WhatsApp group: added by a stranger, "£50 a day", bank details, money mule
+     'yscam-game-login-email' email: fake Epic Games login alert, free V-Bucks, link goes elsewhere
+   The five above them are Adult only (adult: true). The counter (1/N) counts the slides the version on screen shows.
    Each slide opens on the message alone and asks "would you ...?". Every click circles one warning sign on the screen
    (a numbered pin) and adds it to the "what to spot" list; the last one stamps SCAM and swaps the question for what to do
    instead. Back removes them again. The screens are HTML (crisp at any size), not pictures; all numbers, names, accounts
@@ -113,7 +121,7 @@ var WEB_HTML =
   '<i class="pc-cur">' + CURSOR + '</i>';
 
 var SCAMS = [
-  { id: 'scam-parcel-sms', title: 'Spot the scam: parcel text', kind: 'phone', chip: 'SMS',
+  { id: 'scam-parcel-sms', adult: true, title: 'Spot the scam: parcel text', kind: 'phone', chip: 'SMS',
     ttl: 'Your parcel is <em>waiting</em>&hellip;', q: 'Would you tap the link?',
     ins: 'Don&rsquo;t tap. Check the delivery in the courier&rsquo;s own app, or type its website yourself.',
     scr: 'ms',
@@ -131,7 +139,7 @@ var SCAMS = [
       ['A look-alike link', 'The real site name is the part just before .com: <b>redelivery-uk</b>, not Royal Mail.']
     ] },
 
-  { id: 'scam-hi-mum', title: 'Spot the scam: “Hi Mum”', kind: 'phone', chip: 'WhatsApp',
+  { id: 'scam-hi-mum', adult: true, title: 'Spot the scam: “Hi Mum”', kind: 'phone', chip: 'WhatsApp',
     ttl: '&ldquo;Hi Mum, it&rsquo;s <em>me</em>&rdquo;', q: 'Would you send the money?',
     ins: 'Call your child on their <b>old</b> number, or ask something only they would know.',
     scr: 'wap',
@@ -151,7 +159,7 @@ var SCAMS = [
       ['Won&rsquo;t take a call', 'A voice would give them away, so it stays on text.']
     ] },
 
-  { id: 'scam-roblox-email', title: 'Spot the scam: Roblox email', kind: 'mail', chip: 'Email',
+  { id: 'scam-roblox-email', adult: true, title: 'Spot the scam: Roblox email', kind: 'mail', chip: 'Email',
     ttl: 'Your Roblox account will be <em>deleted</em>', q: 'Would you click Verify?',
     ins: 'Never log in from an email link. Open the Roblox app yourself, and tell a parent.',
     html: mail({ subject: '<span data-f="3">⚠️ Final warning: your account will be deleted in 24 hours</span>', av: 'R', avc: '#e2231a', name: 'Roblox Support',
@@ -170,7 +178,7 @@ var SCAMS = [
       ['The link goes somewhere else', 'Point at it first: <b>account-verify.ru</b> is not roblox.com.']
     ] },
 
-  { id: 'scam-whatsapp-code', title: 'Spot the scam: “send me the code”', kind: 'phone', chip: 'WhatsApp',
+  { id: 'scam-whatsapp-code', adult: true, title: 'Spot the scam: “send me the code”', kind: 'phone', chip: 'WhatsApp',
     ttl: '&ldquo;Can you send me that <em>code</em>?&rdquo;', q: 'Would you send the code?',
     ins: 'Never share a code. Call your friend to check, and turn on two-step verification.',
     scr: 'wap',
@@ -189,7 +197,7 @@ var SCAMS = [
       ['Rush and panic', 'Send it and they take your account, then message all your friends.']
     ] },
 
-  { id: 'scam-netflix-email', title: 'Spot the scam: Netflix email', kind: 'mail', chip: 'Email',
+  { id: 'scam-netflix-email', adult: true, title: 'Spot the scam: Netflix email', kind: 'mail', chip: 'Email',
     ttl: 'Your membership is <em>on hold</em>', q: 'Would you update your card?',
     ins: 'Open the Netflix app or type netflix.com yourself. Never pay through an email link.',
     html: mail({ subject: 'Your membership is on hold &ndash; action required', av: 'N', avc: '#141414', name: 'Netflix',
@@ -205,6 +213,124 @@ var SCAMS = [
       ['Pay in 48 hours or lose it', 'The deadline is there to make you rush.'],
       ['A button that wants your card', 'Never type card details after clicking an email link.'],
       ['Perfect English', 'AI writes flawless scams now. Don&rsquo;t wait for spelling mistakes.']
+    ] },
+
+  /* ---- Teen and Child versions only (hidden in the Adult version): scams and contacts aimed at children and teens */
+  { id: 'yscam-dad-new-number', young: true, title: 'Spot the scam: “Hi, it’s Dad”', kind: 'phone', chip: 'SMS',
+    ttl: '&ldquo;Hi, it&rsquo;s <em>Dad</em>&rdquo;', q: 'Would you send the photo?',
+    ins: 'Call Dad on his <b>real</b> number, and show Mum or Dad the message.',
+    scr: 'ms',
+    html: sb() + '<div class="ms-h"><span class="bk">&lsaquo;</span><div class="av">' + PERSON + '</div>' +
+      '<div class="nm" data-f="1">+44 7700 900631 &rsaquo;</div></div>' +
+      '<div class="ms-b"><div class="ms-ts">Text Message<br>Today 15:42</div>' +
+      '<div class="ms-m">Hi sweetie it&rsquo;s Dad 😊 my phone broke so this is my new number</div>' +
+      '<div class="ms-m" data-f="2">I want to buy Mum a surprise birthday present 🎁 can you take a photo of the front and back of her bank card and send it to me?</div>' +
+      '<div class="ms-m" data-f="3">Don&rsquo;t tell Mum, it will ruin the surprise 🤫</div>' +
+      '<div class="ms-m" data-f="4">Quick, before she gets home!</div></div>' +
+      '<div class="ms-in"><b>+</b><div>Text Message</div></div>',
+    flags: [
+      ['A new, unknown number', 'Anyone can say &ldquo;it&rsquo;s Dad&rdquo;. Check with his real number.'],
+      ['A photo of a bank card', 'Your dad doesn&rsquo;t need a photo of Mum&rsquo;s card. A scammer does.'],
+      ['&ldquo;Don&rsquo;t tell Mum&rdquo;', 'A secret from your parents is the biggest warning sign of all.'],
+      ['Hurry!', 'Rushing you so you don&rsquo;t stop and ask.']
+    ] },
+
+  { id: 'yscam-free-prize-sms', young: true, title: 'Spot the scam: “You won a PS5”', kind: 'phone', chip: 'SMS',
+    ttl: 'You&rsquo;ve <em>won</em> a PS5!', q: 'Would you claim your prize?',
+    ins: 'You can&rsquo;t win a prize you never entered for. Don&rsquo;t tap: show a parent, then delete it.',
+    scr: 'ms',
+    html: sb() + '<div class="ms-h"><span class="bk">&lsaquo;</span><div class="av">' + PERSON + '</div>' +
+      '<div class="nm" data-f="1">+44 7700 900174 &rsaquo;</div></div>' +
+      '<div class="ms-b"><div class="ms-ts">Text Message<br>Today 18:05</div>' +
+      '<div class="ms-m" data-f="2">🎉 CONGRATULATIONS! Your number was picked to win a FREE PlayStation 5!</div>' +
+      '<div class="ms-m" data-f="3">Only 3 left: claim in the next 15 minutes ⏰</div>' +
+      '<div class="ms-m" data-f="4">Just pay &pound;1.99 for delivery here:</div>' +
+      '<div class="ms-m" data-f="5"><span class="ln">https://ps5-winners-uk.com/claim</span></div>' +
+      '<div class="ms-note">The sender is not in your contact list.<br><span class="ln">Report Junk</span></div></div>' +
+      '<div class="ms-in"><b>+</b><div>Text Message</div></div>',
+    flags: [
+      ['A number you don&rsquo;t know', 'Real companies don&rsquo;t text prizes from a mobile number.'],
+      ['A prize you never entered for', 'Nobody gives a free PS5 to a random number.'],
+      ['&ldquo;Only 3 left, 15 minutes&rdquo;', 'Hurrying you so you don&rsquo;t ask anyone.'],
+      ['&ldquo;Just &pound;1.99 for delivery&rdquo;', 'They want Mum or Dad&rsquo;s card details, not &pound;1.99.'],
+      ['A strange link', '<b>ps5-winners-uk.com</b> is not PlayStation.']
+    ] },
+
+  { id: 'yscam-vote-for-me', young: true, title: 'Spot the scam: “vote for me”', kind: 'phone', chip: 'WhatsApp',
+    ttl: '&ldquo;Can you <em>vote</em> for me?&rdquo;', q: 'Would you vote?',
+    ins: 'Call your friend to check. Never type a code you were sent into a website or a chat.',
+    scr: 'wap',
+    html: waHead('Z', 'Zara 🌸', 'online', 1) +
+      '<div class="wa-b"><div class="wa-day">TODAY</div>' +
+      '<div class="wa-m o">did u watch the match last night?' + tm('17:10', 1) + '</div>' +
+      '<div class="wa-m i">yes!! 😄' + tm('17:12') + '</div>' +
+      '<div class="wa-m i">omg I&rsquo;m in a maths competition 🧮 can u vote for me pls?? 🙏' + tm('17:12') + '</div>' +
+      '<div class="wa-m i" data-f="2"><span class="ln">https://maths-stars-vote.com/zara</span>' + tm('17:13') + '</div>' +
+      '<div class="wa-m i" data-f="3">it just asks for ur phone number and the code it texts u 😊' + tm('17:13') + '</div>' +
+      '<div class="wa-m i" data-f="4">quick it closes in 10 mins!!' + tm('17:13') + '</div></div>' + waFoot(),
+    flags: [
+      ['It looks like your friend', 'Their account was stolen. The scammer uses it to reach you.'],
+      ['A link to a voting site', 'There is no competition. It is a trap to take your WhatsApp.'],
+      ['Your number and a code', 'That code is the key to your account. Type it in and they log in as you.'],
+      ['&ldquo;It closes in 10 mins&rdquo;', 'Rushing you so you don&rsquo;t check.']
+    ] },
+
+  { id: 'yscam-stranger-dm', young: true, title: 'Spot the danger: a friendly stranger', kind: 'phone', chip: 'Chat',
+    kick: 'Spot the danger', stamp: 'DANGER',
+    ttl: '&ldquo;Hey, you&rsquo;re really <em>good</em>!&rdquo;', q: 'Would you keep chatting?',
+    ins: 'Don&rsquo;t reply. Block, report, and show a parent. You won&rsquo;t be in trouble.',
+    scr: 'wap',
+    html: waHead(PERSON, '~ Jay 🎮', '+44 7700 900845', 0) +
+      '<div class="wa-b"><div class="wa-day">TODAY</div>' +
+      '<div class="wa-unk" data-f="1">This number is not in your contacts<span><b>Block</b><b>Add</b></span></div>' +
+      '<div class="wa-m i" data-f="2">hey!! saw ur Roblox build, ur really good 😍 way better than me' + tm('21:34') + '</div>' +
+      '<div class="wa-m i" data-f="3">how old r u? which school do u go to?' + tm('21:35') + '</div>' +
+      '<div class="wa-m i" data-f="4">I&rsquo;ll send u 1,000 Robux as a gift 🎁 just add me on Snapchat, it&rsquo;s easier to talk there' + tm('21:35') + '</div>' +
+      '<div class="wa-m i" data-f="5">and don&rsquo;t tell ur parents ok? they won&rsquo;t get it 🤫' + tm('21:36') + '</div></div>' + waFoot(),
+    flags: [
+      ['A stranger', 'Someone you&rsquo;ve never met. They could be anyone, of any age.'],
+      ['Lots of compliments', 'Being extra nice is how they win you over.'],
+      ['Your age and your school', 'Finding out who you are, and where to find you.'],
+      ['A gift, and a move to another app', 'Free Robux to pull you somewhere more private.'],
+      ['&ldquo;Don&rsquo;t tell your parents&rdquo;', 'A safe person never asks you to keep secrets from your parents.']
+    ] },
+
+  { id: 'yscam-easy-money', young: true, title: 'Spot the scam: easy money group', kind: 'phone', chip: 'WhatsApp group',
+    ttl: 'Earn <em>&pound;50 a day</em> on your phone', q: 'Would you join in?',
+    ins: 'Leave and report the group. Never share bank details, and never move money for anyone.',
+    scr: 'wap',
+    html: waHead(PERSON, '💰 Easy Cash Team 💰', '+44 7700 900512, +44 7700 900733, You', 0) +
+      '<div class="wa-b"><div class="wa-day">TODAY</div>' +
+      '<div class="wa-unk" data-f="1">+44 7700 900512 added you.<br>This number is not in your contacts<span><b>Exit group</b><b>Report</b></span></div>' +
+      '<div class="wa-m i" data-f="2"><b class="sn" style="color:#d4317a">~ Sophie</b>Hi all 👋 earn &pound;50 a day just liking videos 📱 no experience needed!' + tm('19:02') + '</div>' +
+      '<div class="wa-m i" data-f="3"><b class="sn" style="color:#d4317a">~ Sophie</b>Your first &pound;10 is FREE today 💸 just send your name and bank details' + tm('19:02') + '</div>' +
+      '<div class="wa-m i" data-f="4"><b class="sn" style="color:#1f7aec">~ Max</b>omg it works!! just got paid &pound;200 🤑🤑' + tm('19:04') + '</div>' +
+      '<div class="wa-m i" data-f="5"><b class="sn" style="color:#d4317a">~ Sophie</b>Later u just pass some money on for us. Easy! Keep it between us 🤫' + tm('19:05') + '</div></div>' + waFoot(),
+    flags: [
+      ['Added by a stranger', 'You didn&rsquo;t ask to join. They add hundreds of kids at once.'],
+      ['Easy money for nothing', 'Nobody pays you to like videos. It&rsquo;s bait.'],
+      ['They want bank details', 'Yours, or your parents&rsquo;: that is what they are after.'],
+      ['&ldquo;It works!&rdquo;', 'Fake members, part of the same scam, so you trust it.'],
+      ['&ldquo;Pass some money on&rdquo;', 'Moving money for strangers is a crime, and you get the blame.']
+    ] },
+
+  { id: 'yscam-game-login-email', young: true, title: 'Spot the scam: game login alert', kind: 'mail', chip: 'Email',
+    ttl: 'Someone logged in to your <em>account</em>', q: 'Would you click Secure my account?',
+    ins: 'Never log in from an email link. Open the game yourself, change your password, and tell a parent.',
+    html: mail({ subject: '<span data-f="2">🚨 New login from Moscow, Russia: was this you?</span>', av: 'E', avc: '#2a2a2a', name: 'Epic Games',
+      addr: 'security@epicgames-account-help.com', time: '21:18', brand: 'EPIC GAMES', brandCss: 'background:#121212;color:#fff;letter-spacing:.1em',
+      body: '<p><span data-f="3">Dear Player,</span></p>' +
+        '<p>We noticed a new login to your account from <b>Moscow, Russia</b>. <span data-f="2">If this wasn&rsquo;t you, your account, skins and V-Bucks could be lost.</span> Secure your account now.</p>' +
+        '<div class="mw-cta"><span class="mw-btn" data-f="5">Secure my account</span><i class="cur">' + CURSOR + '</i>' +
+        '<span class="mw-tip" data-f="5" data-pin="">https://epic-games-login.co</span></div>' +
+        '<p data-f="4" data-pin="l">🎁 Secure it today and get <b>1,000 free V-Bucks</b> as a thank-you!</p>' +
+        '<p class="sig">Epic Games Security</p>' }),
+    flags: [
+      ['Not from epicgames.com', '<b>epicgames-account-help.com</b> could belong to anyone.'],
+      ['A scary login alert', 'Fear makes you click before you think.'],
+      ['&ldquo;Dear Player&rdquo;', 'The real company knows your name.'],
+      ['Free V-Bucks', 'Free game money is always bait.'],
+      ['The link goes somewhere else', 'Point at it first: <b>epic-games-login.co</b> is not Epic Games.']
     ] },
 
   { id: 'scam-fake-captcha', title: 'Spot the scam: fake “I’m human” check', kind: 'web', chip: 'Website', pre: 4,
@@ -271,6 +397,7 @@ addCss('pj-css', [
   '  text-shadow:0 0 30px rgba(255,59,59,.5);opacity:0;transform:rotate(-14deg) scale(1.8);transition:opacity .25s,transform .5s cubic-bezier(.3,1.5,.5,1);pointer-events:none}',
   '.pj.done .pj-st{opacity:.95;transform:rotate(-14deg)}',
   '.pj.phone .pj-st{left:560px;top:850px}',
+  '.pj.phone .pj-st.wide{left:300px;top:880px;font-size:84px}',
   '.pj.mail .pj-st{left:640px;top:830px}',
   '.pj.web .pj-st{left:600px;top:800px}',
   /* phone */
@@ -301,7 +428,7 @@ addCss('pj-css', [
   '.wa-h .av svg{width:36px;height:36px;margin-top:6px}',
   '.wa-h .who{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}',
   '.wa-h .who b{padding:1px 6px;margin-left:-6px;font:600 22px/1.2 var(--f-body)}',
-  '.wa-h .who small{font:400 15px/1.2 var(--f-body);opacity:.85}',
+  '.wa-h .who small{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 15px/1.2 var(--f-body);opacity:.85}',
   '.wa-h>i{display:flex;gap:22px}.wa-h>i svg{width:26px;height:26px}',
   '.wa-b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px 16px;background:#efeae2;overflow:hidden}',
   '.wa-day{align-self:center;padding:6px 14px;border-radius:9px;background:#fff;font:600 14px/1 var(--f-body);letter-spacing:.04em;color:#54656f;box-shadow:0 1px 1px rgba(0,0,0,.08)}',
@@ -312,6 +439,9 @@ addCss('pj-css', [
   '.wa-m.o{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}',
   '.wa-m .tm{float:right;margin:9px 0 -5px 12px;font:400 13px/1 var(--f-body);font-style:normal;color:#667781}',
   '.wa-m .tm u{text-decoration:none;color:#53bdeb;letter-spacing:-.25em;margin-right:.25em}',
+  '.wa-m .ln{color:#027eb5;text-decoration:underline;word-break:break-all}',
+  '.wa-m .sn{display:block;margin-bottom:2px;font:600 16px/1.2 var(--f-body)}',
+  '.ms-m+.ms-m{margin-top:10px}',
   '.wa-in{flex:none;display:flex;gap:10px;align-items:center;padding:10px 12px 34px;background:#efeae2}',
   '.wa-in div{flex:1;height:50px;border-radius:25px;background:#fff;padding:0 22px;font:400 20px/50px var(--f-body);color:#8696a0}',
   '.wa-in i{width:50px;height:50px;border-radius:50%;background:#00a884;display:grid;place-items:center}.wa-in i svg{width:26px;height:26px}',
@@ -451,18 +581,21 @@ addCss('pj-web-css', [
 ]);
 
 /* ---------------------------------------------------------------- slides */
+var YOUNG = Deck.edition === 'teen' || Deck.edition === 'child';
+var LIST = SCAMS.filter(function (s) { return YOUNG ? !s.adult : !s.young; });   /* the set this version shows (numbered 1/N) */
 var prev = 'wa-privacy';
-SCAMS.forEach(function (s, idx) {
+SCAMS.forEach(function (s) {
+  var idx = LIST.indexOf(s);
   var N = s.flags.length, P = s.pre || 0;   /* P: clicks that play out the scene before the first warning sign */
   Deck.insertSlide({
-    after: prev, id: s.id, title: s.title, section: 'protect', tr: { type: 'fade', ms: 800 }, loop: false, calm: true,
+    after: prev, id: s.id, title: s.title, section: 'protect', hidden: !YOUNG && !!s.young, tr: { type: 'fade', ms: 800 }, loop: false, calm: true,
     steps: P + N,
     render: function (el, ctx) {
       var r = h('div', 'pj ' + s.kind, el), dev;
       if (s.kind === 'phone') { dev = h('div', 'pj-ph', r); var scr = h('div', 'scr ' + s.scr, dev, s.html); h('div', 'isl', scr); }
       else dev = h('div', s.kind === 'web' ? 'pj-pc' : 'pj-mw', r, s.html);
       var col = h('div', 'pj-col', r,
-        '<div class="pj-k">Spot the scam &middot; ' + (idx + 1) + '/' + SCAMS.length + '<span>' + s.chip + '</span></div>' +
+        '<div class="pj-k">' + (s.kick || 'Spot the scam') + ' &middot; ' + (idx + 1) + '/' + LIST.length + '<span>' + s.chip + '</span></div>' +
         '<div class="pj-t">' + s.ttl + '</div>' +
         '<div class="pj-q"><div class="a">' + s.q + '</div><div class="b"><em>Do this:</em>' + s.ins + '</div></div>');
       var fl = h('div', 'pj-fl', col), st = el.__pj = { r: r, items: [], hits: [] };
@@ -474,7 +607,7 @@ SCAMS.forEach(function (s, idx) {
         var at = dev.querySelector('[data-f="' + (i + 1) + '"][data-pin]') || tg[0];
         h('i', 'pj-pin ' + (at.getAttribute('data-pin') || ''), at, String(i + 1));
       });
-      h('div', 'pj-st', r, 'SCAM');
+      h('div', 'pj-st' + (s.stamp || (s.kind === 'phone' && N > 4) ? ' wide' : ''), r, s.stamp || 'SCAM');   /* wide: kept clear of a 5-line list */
       var k0 = ctx.static ? P + N : 0;
       show(st, k0 - P);
       if (s.init) s.init(st, dev, ctx, k0);

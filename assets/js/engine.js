@@ -60,7 +60,7 @@ function buildList() {
       var prev = list[idx];
       var o = { n: null, key: String(sp.id), id: String(sp.id), section: sp.section || prev.section,
         tr: Object.assign({ type: 'fade', ms: 800 }, sp.tr || {}), notes: Deck.notes[sp.id] || sp.notes || '', calm: !!sp.calm, loop: sp.loop || null,
-        els: sp.els || [], steps: [], custom: true, title: sp.title || sp.id };
+        els: sp.els || [], steps: [], custom: true, title: sp.title || sp.id, hidden: !!sp.hidden };
       o.spec = Object.assign({}, sp, overrides[o.key] || {});
       list.splice(idx + 1, 0, o); tail[after] = o.key; progress = true;
       return false;

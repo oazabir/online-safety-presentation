@@ -32,8 +32,10 @@ assets/js/custom/part-g.js  dopamine for children: `dopamine-meet`, `dopamine-sp
 assets/js/custom/part-h.js  bedtime screens: `phones-everywhere` (live bedroom scene), `screen-time-research`, and `screen-glow-brain`
                             (eye -> body clock -> melatonin cutaway + graph), inserted after it
 assets/js/custom/part-i.js  `shorts-slowed` (after `intense-colors-effect`): one Short at real speed, then at ¼ speed on click, side by side
-assets/js/custom/part-j.js  "Spot the scam" (after `wa-privacy`): 5 HTML-drawn scam messages (SMS, WhatsApp, email) + a fake
-                            "verify you are human" page (`scam-fake-captcha`, ClickFix: Win+R, Ctrl+V, Enter played out), `scam-*`; each click
+assets/js/custom/part-j.js  "Spot the scam" (after `wa-privacy`): HTML-drawn scam messages (SMS, WhatsApp, email). Adult: 5 `scam-*`;
+                            Teen/Child: 6 `yscam-*` made for kids (Dad's new number, PS5 prize, "vote for me", a friendly stranger
+                            (DANGER), easy-money group, game login email; hidden in Adult via `hidden`). All three end with the fake
+                            "verify you are human" page (`scam-fake-captcha`, ClickFix: Win+R, Ctrl+V, Enter played out); each click
                             circles one warning sign, the last stamps SCAM and shows what to do instead
 assets/js/custom/part-k.js  `audree-trap` (all three versions, after `night-contact-abuse`): Audree's story as three phones (Roblox -> TikTok -> Discord), the ultimatum; illustrative chats, 3 clicks; the Child version drops the word "suicide" and the lawsuit line
 assets/js/custom/part-l.js  `meet-susan` (all three versions): Susan's and Alice's phones tilted towards each other; friendly chat plays
