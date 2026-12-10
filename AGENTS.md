@@ -41,6 +41,8 @@ assets/js/custom/part-k.js  `audree-trap` (all three versions, after `night-cont
 assets/js/custom/part-l.js  `meet-susan` (all three versions): Susan's and Alice's phones tilted towards each other; friendly chat plays
                             by itself, then 4 clicks: private photo, "your turn", Alice sends one, the reveal (zipper face + background video).
                             Private photos are never drawn (blurred tile); chat photos in `media/susan/` (Codex CLI)
+assets/js/custom/part-m.js  `musli-minecraft` (all three versions, after `less-exciting-games`): kahf.to/mc in big type over a 15 s
+                            screen recording of the musliMineCraft website (`media/musli-minecraft.mp4`, Playwright + Chrome screencast)
 assets/js/custom/teen.js   Teen version: `Deck.only` = ids of the slides it shows (the rest are hidden); no-op for the Adult version
 assets/js/custom/child.js  Child version (ages 10-12, family session): same mechanism as teen.js, its own `Deck.only` list
 assets/js/custom/child-extra.js  slides that exist only in the Child version: `kid-screen-time` (TV/games sliders -> hours a month/year, shared via `Deck.hoursState`), `kid-books`, `kid-light`, `kid-sleep` (images: `media/child/`, made with the Codex CLI)

@@ -2,7 +2,7 @@
 
 Three versions of the talk share these slides (chosen on the start screen, or `index.html?edition=adult` / `?edition=teen` / `?edition=child`): the **Adult version** shows all of them; the **Teen version** (~30 min) shows only the slides with a number in the *Teen #* column (list in `assets/js/custom/teen.js`, notes in `notes-teen.json`). `—` in *Teen #* means hidden in the Teen version. The **Child version** (ages 10-12, a family session with a parent beside the child) starts as a copy of the Teen list: *Child #* is its numbering, list in `assets/js/custom/child.js`, notes in `notes-child.json`; it will diverge from Teen as slides are removed or adjusted, so keep both columns in step with the two lists.
 
-Every slide has a **number** (its position in the show, 1-96, the one on screen and in the overview) and a unique, stable **id**
+Every slide has a **number** (its position in the show, 1-97, the one on screen and in the overview) and a unique, stable **id**
 (the key used by `Deck.registerSlide`, `Deck.insertSlide({after})`, `Deck.goto`, and the URL: `#/roblox`). Numbers change when slides are
 added, moved or removed; ids do not. `#/34` and `#/treat-intro` both work.
 
@@ -57,62 +57,63 @@ use it; `—` marks slides that were added after the conversion.
 | 44 | `boring-devices-bw` | treat | 72 | — | — |
 | 45 | `top-10-games` | treat | 73 | — | — |
 | 46 | `less-exciting-games` | treat | 74 | 31 | 25 |
-| 47 | `harm-intro` | grooming | — | — | — |
-| 48 | `knife-vs-phone` | grooming | 55 | — | — |
-| 49 | `lost-screen-memorial` | grooming | 45 | 32 | 26 |
-| 50 | `child-grooming` | grooming | 56 | — | — |
-| 51 | `kayleigh-haywood` | grooming | 57 | 33 | 27 |
-| 52 | `meet-susan` | grooming | 58 | 34 | 28 |
-| 53 | `susan-tricked` | grooming | 59 | 35 | 29 |
-| 54 | `susan-blackmailed` | grooming | 60 | 36 | 30 |
-| 55 | `photo-spot-the-risk` | grooming | 61 | 37 | 31 |
-| 56 | `photo-how-about-now` | grooming | 62 | 38 | 32 |
-| 57 | `never-alone` | grooming | 63 | 39 | 33 |
-| 58 | `night-contact-abuse` | grooming | 64 | 40 | 34 |
-| 59 | `audree-trap` | grooming | — | 41 | 35 |
-| 60 | `ai-intro` | grooming | — | 42 | 36 |
-| 61 | `ai-sewell` | grooming | — | 43 | 37 |
-| 62 | `ai-juliana` | grooming | — | 44 | 38 |
-| 63 | `ai-adam` | grooming | — | — | — |
-| 64 | `ai-realistic` | grooming | — | 45 | 39 |
-| 65 | `protect-intro` | protect | — | 46 | 40 |
-| 66 | `tech-free-zones` | protect | 66 | 47 | 41 |
-| 67 | `safe-screen-time` | protect | — | 48 | 42 |
-| 68 | `slow-phones` | protect | 70 | — | — |
-| 69 | `protection-threats` | protect | 87 | 49 | 43 |
-| 70 | `parental-controls` | protect | — | — | — |
-| 71 | `parental-gaps` | protect | — | — | — |
-| 72 | `choose-browser` | protect | 91 | — | — |
-| 73 | `kahf-browser-hero` | protect | 92 | 50 | 44 |
-| 74 | `browser-comparison` | protect | 94 | — | — |
-| 75 | `kahfguard-website` | protect | 88 | 51 | 45 |
-| 76 | `kahf-browser-video` | protect | 90 | — | — |
-| 77 | `youtube-hide-content` | protect | 95 | — | — |
-| 78 | `youtube-train` | protect | 96 | — | — |
-| 79 | `kahf-kids-app` | protect | 97 | — | — |
-| 80 | `kid-google` | protect | — | — | — |
-| 81 | `wa-privacy` | protect | — | 52 | 46 |
-| 82 | `scam-parcel-sms` | protect | — | — | — |
-| 83 | `scam-hi-mum` | protect | — | — | — |
-| 84 | `scam-roblox-email` | protect | — | — | — |
-| 85 | `scam-whatsapp-code` | protect | — | — | — |
-| 86 | `scam-netflix-email` | protect | — | — | — |
-| ★ | `yscam-dad-new-number` | protect | — | 53 | 47 |
-| ★ | `yscam-free-prize-sms` | protect | — | 54 | 48 |
-| ★ | `yscam-vote-for-me` | protect | — | 55 | 49 |
-| ★ | `yscam-stranger-dm` | protect | — | 56 | 50 |
-| ★ | `yscam-easy-money` | protect | — | 57 | 51 |
-| ★ | `yscam-game-login-email` | protect | — | 58 | 52 |
-| 87 | `scam-fake-captcha` | protect | — | 59 | 53 |
-| 88 | `safety-checklist` | protect | 105 | — | — |
-| 89 | `trends-intro` | evidence | — | — | — |
-| 90 | `depression-chart` | evidence | 106 | — | — |
-| 91 | `self-harm-chart` | evidence | 107 | — | — |
-| 92 | `suicide-rate-chart` | evidence | 108 | — | — |
-| 93 | `suicide-rate-social-apps` | evidence | 109 | — | — |
-| 94 | `remember-this` | evidence | 110 | 60 | 54 |
-| 95 | `tahrim-66-6` | evidence | — | 61 | — |
-| 96 | `closing` | evidence | 112 | — | — |
+| 47 | `musli-minecraft` | treat | — | 32 | 26 |
+| 48 | `harm-intro` | grooming | — | — | — |
+| 49 | `knife-vs-phone` | grooming | 55 | — | — |
+| 50 | `lost-screen-memorial` | grooming | 45 | 33 | 27 |
+| 51 | `child-grooming` | grooming | 56 | — | — |
+| 52 | `kayleigh-haywood` | grooming | 57 | 34 | 28 |
+| 53 | `meet-susan` | grooming | 58 | 35 | 29 |
+| 54 | `susan-tricked` | grooming | 59 | 36 | 30 |
+| 55 | `susan-blackmailed` | grooming | 60 | 37 | 31 |
+| 56 | `photo-spot-the-risk` | grooming | 61 | 38 | 32 |
+| 57 | `photo-how-about-now` | grooming | 62 | 39 | 33 |
+| 58 | `never-alone` | grooming | 63 | 40 | 34 |
+| 59 | `night-contact-abuse` | grooming | 64 | 41 | 35 |
+| 60 | `audree-trap` | grooming | — | 42 | 36 |
+| 61 | `ai-intro` | grooming | — | 43 | 37 |
+| 62 | `ai-sewell` | grooming | — | 44 | 38 |
+| 63 | `ai-juliana` | grooming | — | 45 | 39 |
+| 64 | `ai-adam` | grooming | — | — | — |
+| 65 | `ai-realistic` | grooming | — | 46 | 40 |
+| 66 | `protect-intro` | protect | — | 47 | 41 |
+| 67 | `tech-free-zones` | protect | 66 | 48 | 42 |
+| 68 | `safe-screen-time` | protect | — | 49 | 43 |
+| 69 | `slow-phones` | protect | 70 | — | — |
+| 70 | `protection-threats` | protect | 87 | 50 | 44 |
+| 71 | `parental-controls` | protect | — | — | — |
+| 72 | `parental-gaps` | protect | — | — | — |
+| 73 | `choose-browser` | protect | 91 | — | — |
+| 74 | `kahf-browser-hero` | protect | 92 | 51 | 45 |
+| 75 | `browser-comparison` | protect | 94 | — | — |
+| 76 | `kahfguard-website` | protect | 88 | 52 | 46 |
+| 77 | `kahf-browser-video` | protect | 90 | — | — |
+| 78 | `youtube-hide-content` | protect | 95 | — | — |
+| 79 | `youtube-train` | protect | 96 | — | — |
+| 80 | `kahf-kids-app` | protect | 97 | — | — |
+| 81 | `kid-google` | protect | — | — | — |
+| 82 | `wa-privacy` | protect | — | 53 | 47 |
+| 83 | `scam-parcel-sms` | protect | — | — | — |
+| 84 | `scam-hi-mum` | protect | — | — | — |
+| 85 | `scam-roblox-email` | protect | — | — | — |
+| 86 | `scam-whatsapp-code` | protect | — | — | — |
+| 87 | `scam-netflix-email` | protect | — | — | — |
+| ★ | `yscam-dad-new-number` | protect | — | 54 | 48 |
+| ★ | `yscam-free-prize-sms` | protect | — | 55 | 49 |
+| ★ | `yscam-vote-for-me` | protect | — | 56 | 50 |
+| ★ | `yscam-stranger-dm` | protect | — | 57 | 51 |
+| ★ | `yscam-easy-money` | protect | — | 58 | 52 |
+| ★ | `yscam-game-login-email` | protect | — | 59 | 53 |
+| 88 | `scam-fake-captcha` | protect | — | 60 | 54 |
+| 89 | `safety-checklist` | protect | 105 | — | — |
+| 90 | `trends-intro` | evidence | — | — | — |
+| 91 | `depression-chart` | evidence | 106 | — | — |
+| 92 | `self-harm-chart` | evidence | 107 | — | — |
+| 93 | `suicide-rate-chart` | evidence | 108 | — | — |
+| 94 | `suicide-rate-social-apps` | evidence | 109 | — | — |
+| 95 | `remember-this` | evidence | 110 | 61 | 55 |
+| 96 | `tahrim-66-6` | evidence | — | 62 | — |
+| 97 | `closing` | evidence | 112 | — | — |
 
 Hidden (kept in the deck, not shown when presenting, no number): `kahf-browser-new-tab` (PowerPoint #93, was 66; set in part-c.js).
 
