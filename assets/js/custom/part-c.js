@@ -2247,14 +2247,24 @@ Deck.registerSlide('dont-drug-kids', {
     '.pc91 .p91sc{height:84px;border-top:1.5px solid rgba(255,255,255,.14);font:700 34px/1 var(--f-display);color:var(--muted)}',
     '.pc91 .p91sc.p91lb{justify-content:flex-start!important;padding-left:44px;font:600 26px/1 var(--f-body);letter-spacing:.04em;color:var(--ink2)}',
     '.pc91 .p91sc small{font:500 20px/1 var(--f-body);margin-left:4px;opacity:.7}',
-    '.pc91 .p91sc[data-c="0"]{color:var(--green);text-shadow:0 0 24px rgba(46,229,157,.5)}',
+    '.pc91 .p91sc.win{color:var(--green);text-shadow:0 0 24px rgba(46,229,157,.5)}',
     '.pc91 .p91sc{opacity:0}.pc91.hl .p91sc{opacity:1}',
     '.pc91 .p91cl svg{transition:opacity .6s var(--ease)}',
-    '.pc91.hl .pc91-g>[data-c]:not([data-c="0"]):not(.p91cl),.pc91.hl .p91cl:not([data-c="0"]) svg{opacity:.32}',
-    '.pc91-bar{position:absolute;left:var(--fc);top:-14px;bottom:-14px;width:var(--cw);border-radius:26px;pointer-events:none;',
+    '.pc91.hl .pc91-g>.dim:not(.p91cl),.pc91.hl .p91cl.dim svg{opacity:.32}',
+    /* Kahf column + extra rows (choose-browser, 2nd click): the vars animate, so the other columns and the rows squeeze smoothly */
+    '@property --fc{syntax:"<length>";inherits:true;initial-value:600px}@property --cw{syntax:"<length>";inherits:true;initial-value:180px}',
+    '@property --kw{syntax:"<length>";inherits:true;initial-value:0px}@property --rh{syntax:"<length>";inherits:true;initial-value:76px}',
+    '@property --xh{syntax:"<length>";inherits:true;initial-value:0px}@property --bl{syntax:"<length>";inherits:true;initial-value:0px}@property --bw{syntax:"<length>";inherits:true;initial-value:180px}',
+    '.pc91.kf{transition:--cw .9s var(--ease),--kw .9s var(--ease),--rh .9s var(--ease),--xh .9s var(--ease),--bl .9s var(--ease),--bw .9s var(--ease)}',
+    '.pc91.kf .pc91-g>.p91kc{overflow:hidden;min-width:0;opacity:0;transition:opacity .6s var(--ease)}',
+    '.pc91.kf.k2 .pc91-g>.p91kc{opacity:1;transition-delay:.35s}',
+    '.pc91.kf .pc91-g>.p91xr{height:var(--xh);overflow:hidden;opacity:0;border-top-color:transparent;transition:opacity .6s var(--ease)}',
+    '.pc91.kf.k2 .pc91-g>.p91xr{opacity:1;border-top-color:rgba(255,255,255,.07);transition-delay:.5s}',
+    '.pc91.kf .p91kc .p91lg{background-color:#0B1B22;border:2px solid rgba(46,229,157,.55)}',
+    '.pc91-bar{position:absolute;left:var(--bl,var(--fc));top:-14px;bottom:-14px;width:var(--bw,var(--cw));border-radius:26px;pointer-events:none;',
     '  background:linear-gradient(180deg,rgba(46,229,157,.16),rgba(46,229,157,.05));border:2px solid rgba(46,229,157,.7);',
     '  box-shadow:0 0 60px rgba(46,229,157,.3),inset 0 0 40px rgba(46,229,157,.08);opacity:0;transform:scale(.96);transition:opacity .7s var(--ease),transform .7s var(--ease)}',
-    '.pc91-pill{position:absolute;left:calc(var(--fc) + var(--cw) / 2);top:-34px;transform:translate(-50%,10px);white-space:nowrap;padding:9px 20px;border-radius:99px;',
+    '.pc91-pill{position:absolute;left:calc(var(--bl,var(--fc)) + var(--bw,var(--cw)) / 2);top:-34px;transform:translate(-50%,10px);white-space:nowrap;padding:9px 20px;border-radius:99px;',
     '  background:var(--green);color:#06221A;font:800 18px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 30px rgba(46,229,157,.55);',
     '  opacity:0;transition:opacity .6s var(--ease) .15s,transform .6s var(--ease) .15s}',
     '.pc91.hl .pc91-bar{opacity:1;transform:none}.pc91.hl .pc91-pill{opacity:1;transform:translate(-50%,0)}',
@@ -2262,7 +2272,7 @@ Deck.registerSlide('dont-drug-kids', {
     '.pc91-lgd span{display:flex;align-items:center;gap:10px}.pc91-lgd svg{width:26px;height:26px}',
     '.pc91 .p91rw.pre,.pc91-t.pre,.pc91-k.pre{opacity:0}',
     '.pc91 .p91rw.go,.pc91-t.go,.pc91-k.go{animation:pc96-in .7s var(--ease) both}',
-    '.pc91.inst *{transition:none!important}'
+    '.pc91.inst,.pc91.inst *{transition:none!important}'
   ].join('\n');
   if (!document.getElementById('pc91-css')) { var st = document.createElement('style'); st.id = 'pc91-css'; st.textContent = css; document.head.appendChild(st); }
 
@@ -2279,15 +2289,41 @@ Deck.registerSlide('dont-drug-kids', {
       -Math.round((cx - src.span / 2) * k) + 'px ' + -Math.round((cy - src.span / 2) * k) + 'px';
   }
 
-  function stage(el, k) { var r = el.__pc91; if (r) r.classList.toggle('hl', k >= 1); }
+  function stage(el, k) {
+    var r = el.__pc91; if (!r) return;
+    r.classList.toggle('hl', k >= 1);
+    var cfg = r.__cfg, win = 0;
+    if (cfg.kahf) {
+      var two = k >= 2, w = cfg.kahf;
+      win = two ? 0 : 1;
+      r.classList.toggle('k2', two);
+      var st = r.style;
+      st.setProperty('--kw', (two ? w.kw : 0) + 'px');
+      st.setProperty('--cw', (two ? w.cw : cfg.CW) + 'px');
+      st.setProperty('--rh', (two ? w.rh : cfg.RH) + 'px');
+      st.setProperty('--xh', (two ? w.rh : 0) + 'px');
+      st.setProperty('--bl', cfg.FC + 'px');
+      st.setProperty('--bw', (two ? w.kw : cfg.CW) + 'px');
+      var pill = r.querySelector('.pc91-pill'); if (pill) pill.textContent = two ? w.pill : cfg.pill;
+      [].forEach.call(r.querySelectorAll('.p91sc[data-c]'), function (c) {
+        var i = +c.getAttribute('data-c'); c.firstChild.nodeValue = two ? r.__sc[i] : r.__sc0[i];
+        c.lastChild.textContent = '/ ' + (two ? r.__nrows : r.__nrows0);
+      });
+    }
+    [].forEach.call(r.querySelectorAll('[data-c]'), function (c) {
+      var on = +c.getAttribute('data-c') === win;
+      c.classList.toggle('dim', !on); c.classList.toggle('win', on);
+    });
+  }
 
   /* cfg: {slide, title, kicker, head, lead, pill, score, legend, L, FC, CW, TOP, HH, RH, cols:[[name, style]], rows:[[label, 'ynp..']],
      extra?: function (el, ctx, anim) -> optional fn run when the entry animation starts} */
   function browserTable(cfg) {
-    var n = cfg.cols.length, SH = 84;
+    var KF = cfg.kahf, cols = KF ? [KF.col].concat(cfg.cols) : cfg.cols, rowsAll = KF ? cfg.rows.concat(KF.rows) : cfg.rows;
+    var n = cols.length, SH = 84, nb = cfg.rows.length;
     if (byId[cfg.slide]) { byId[cfg.slide].steps = []; }
     Deck.registerSlide(cfg.slide, {
-      title: cfg.title, steps: 1,
+      title: cfg.title, steps: KF ? 2 : 1,
       render: function (el, ctx) {
         var anim = !ctx.static && !ctx.reduced && !cameBack, pre = anim ? ' pre' : '';
         h('div', 'pc91-k' + pre, el, cfg.kicker);
@@ -2297,28 +2333,35 @@ Deck.registerSlide('dont-drug-kids', {
           '--fc:' + cfg.FC + 'px;--cw:' + cfg.CW + 'px;--hh:' + cfg.HH + 'px;--rh:' + cfg.RH + 'px';
         h('div', 'pc91-bar', r);
         h('div', 'pc91-pill', r, cfg.pill);
-        var s = '<div class="p91hd p91lb">' + cfg.lead + '</div>' + cfg.cols.map(function (b, c) {
-          return '<div class="p91hd" data-c="' + c + '"><div class="p91lg" style="' + b[1] + '"></div>' + b[0] + '</div>';
+        var s = '<div class="p91hd p91lb">' + cfg.lead + '</div>' + cols.map(function (b, c) {
+          return '<div class="p91hd' + (KF && !c ? ' p91kc' : '') + '" data-c="' + c + '"><div class="p91lg" style="' + b[1] + '"></div>' + b[0] + '</div>';
         }).join('');
-        var score = cfg.cols.map(function () { return 0; });
-        cfg.rows.forEach(function (row) {
-          s += '<div class="p91ft p91rw' + pre + '">' + row[0] + '</div>';
+        var score = cols.map(function () { return 0; }), score0 = null;
+        rowsAll.forEach(function (row, ri) {
+          if (KF && ri === nb) score0 = score.slice();
+          var xr = KF && ri >= nb ? ' p91xr' : '', pr = KF && ri >= nb ? '' : pre;
+          s += '<div class="p91ft' + xr + (xr ? '' : ' p91rw') + pr + '">' + row[0] + '</div>';
           row[1].split('').forEach(function (v, c) {
             if (v === 'y') score[c]++;
-            s += '<div class="p91cl p91rw' + pre + '" data-c="' + c + '">' + GLYPH[v] + '</div>';
+            s += '<div class="p91cl' + xr + (xr ? '' : ' p91rw') + (KF && !c ? ' p91kc' : '') + pr + '" data-c="' + c + '">' + GLYPH[v] + '</div>';
           });
         });
-        s += '<div class="p91sc p91lb">' + cfg.score + '</div>' + score.map(function (v, c) {
-          return '<div class="p91sc" data-c="' + c + '">' + v + '<small>/ ' + cfg.rows.length + '</small></div>';
+        s += '<div class="p91sc p91lb">' + cfg.score + '</div>' + (score0 || score).map(function (v, c) {
+          return '<div class="p91sc' + (KF && !c ? ' p91kc' : '') + '" data-c="' + c + '">' + v + '<small>/ ' + nb + '</small></div>';
         }).join('');
         var g = h('div', 'pc91-g', r, s);
-        g.style.gridTemplateColumns = cfg.FC + 'px repeat(' + n + ',' + cfg.CW + 'px)';
+        if (KF) {
+          r.classList.add('kf'); r.__cfg = cfg; r.__sc = score; r.__sc0 = score0; r.__nrows = rowsAll.length; r.__nrows0 = nb;
+          r.style.width = (cfg.FC + cfg.CW * (n - 1)) + 'px';
+          g.style.gridTemplateColumns = 'var(--fc) var(--kw) repeat(' + (n - 1) + ',var(--cw))';
+          r.style.setProperty('--kw', '0px');
+        } else g.style.gridTemplateColumns = cfg.FC + 'px repeat(' + n + ',' + cfg.CW + 'px)';
         var lg = h('div', 'pc91-lgd', el, cfg.legend.map(function (k) {
           return '<span>' + GLYPH[k] + { y: 'Blocked', p: 'Partial', n: 'Not blocked' }[k] + '</span>';
         }).join(''));
         lg.style.top = (cfg.TOP + cfg.HH + cfg.rows.length * cfg.RH + SH + 30) + 'px';
-        el.__pc91 = r;
-        stage(el, ctx.static ? 1 : 0);
+        el.__pc91 = r; r.__cfg = cfg;
+        stage(el, ctx.static ? cfg.kahf ? 2 : 1 : 0);
         void r.offsetWidth; r.classList.remove('inst');
         var xgo = cfg.extra ? cfg.extra(el, ctx, anim) : null;
         if (anim) el.__go = function () {
@@ -2340,6 +2383,15 @@ Deck.registerSlide('dont-drug-kids', {
     slide: 'choose-browser', title: 'Choose the right browser', kicker: 'Built-in protection, no extensions',
     head: 'Choose the right <em>browser</em>', lead: 'Built-in features', pill: 'Our pick', score: 'Fully protected', legend: ['y', 'p', 'n'],
     L: 140, FC: 600, CW: 180, TOP: 238, HH: 132, RH: 76,
+    kahf: {
+      kw: 180, cw: 150, rh: 52, pill: 'Even better',
+      col: ['Kahf', 'background-image:url(media/kahfbrowser/kahf-logo.svg);background-size:42px auto;background-position:center'],
+      rows: [
+        ['Hides inappropriate images', 'ynnnnnn'],
+        ['Safe Search enforced', 'ypppppn'],
+        ['Safe YouTube', 'ynnnnnn']
+      ]
+    },
     cols: [['Brave', 1017], ['Chrome', 1206], ['DDG', 1397], ['Edge', 1587], ['Firefox', 1777], ['Safari', 1967]].map(function (b) { return [b[0], logo(SRC158, b[1], 60)]; }),
     rows: [
       ['Invasive ads blocked', 'ypynnn'],
@@ -2349,7 +2401,7 @@ Deck.registerSlide('dont-drug-kids', {
       ['Malware &amp; phishing protection', 'yynyyy'],
       ['Bounce-tracking protection', 'ynnnpn'],
       ['Tor mode (anonymous routing)', 'ynnnnn']
-    ],
+    ].map(function (r) { return [r[0], 'y' + r[1]]; }),
   });
 
   browserTable({
@@ -2906,7 +2958,7 @@ Deck.registerSlide('dont-drug-kids', {
       t: 'How to<br><em>Treat It</em>', s: 'It starts with us, not with them.',
       items: ['Your child is the victim', 'Children aren’t born addicts', 'We let it happen', 'A screen to make them eat', 'Make devices boring', 'Choose safer games'],
 },
-    { stop: 3, after: 'less-exciting-games', id: 'harm-intro', section: 'grooming', S: 1.5, X: 1380, Y: 600, tsz: 104,
+    { stop: 3, after: 'musli-minecraft', id: 'harm-intro', section: 'grooming', S: 1.5, X: 1380, Y: 600, tsz: 104,
       t: 'Drugs, Grooming<br><em>and Suicide</em>', s: 'The dangers hiding behind the screen.',
       items: ['What the numbers say', 'The Lost Screen Memorial', 'How grooming works', 'Kayleigh’s story', 'Meet “Susan”', 'Never alone online'],
 },

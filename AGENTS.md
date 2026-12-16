@@ -28,7 +28,7 @@ assets/js/custom/part-a.js  hand-built slides for the first third of the deck
 assets/js/custom/part-b.js  hand-built slides for the rest of the deck
 assets/js/custom/part-c.js  latest revision pass; loaded after a/b so it overrides them
 assets/js/custom/part-d.js  interactive rebuilds of on-screen 4, 5, 7, 33 (`gallup-teen-hours`, `hours-per-year`, `hours-tiles`, `game-dangers`)
-assets/js/custom/part-g.js  dopamine for children: `dopamine-meet`, `dopamine-spikes`, `dopamine-crash` (after `why-intro`; shared timeline graph)
+assets/js/custom/part-g.js  dopamine for children: `dopamine-meet`, `dopamine-spikes`, `dopamine-crash` (hidden) (after `why-intro`; shared timeline graph)
 assets/js/custom/part-h.js  bedtime screens: `phones-everywhere` (live bedroom scene), `screen-time-research`, and `screen-glow-brain`
                             (eye -> body clock -> melatonin cutaway + graph), inserted after it
 assets/js/custom/part-i.js  `shorts-slowed` (after `intense-colors-effect`): one Short at real speed, then at ¼ speed on click, side by side

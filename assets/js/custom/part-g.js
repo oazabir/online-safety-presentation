@@ -487,7 +487,8 @@ function sparks(r, x0, y0, x1, y1, n) {
   }
 
   Deck.insertSlide({
-    after: 'dopamine-spikes', id: 'dopamine-crash', title: 'Then comes the crash', section: 'why', tr: { type: 'fade', ms: 900 }, loop: false, steps: 5,
+    after: 'dopamine-spikes', id: 'dopamine-crash', hidden: true,   // disabled in all versions: delete `hidden` to bring it back
+    title: 'Then comes the crash', section: 'why', tr: { type: 'fade', ms: 900 }, loop: false, steps: 5,
     render: function (el, ctx) {
       var g = new Graph({ x: 40, y: 62, w: 1000, h: 340, base: 150, amp: 120, span: 17.6, col: ['#FF4D4D', '#FFB020', '#7C8CFF'], ev: EV });
       // where the faces and the "smaller / deeper" trend lines go

@@ -60,6 +60,7 @@ var CSS = [
 '.pa1-who .r{margin-top:8px;font-size:25px;font-weight:700;color:var(--cover-accent)}',
 '.pa1-experience,.pa1-education{margin:0;font:600 25px/1.4 "Cover Nunito",var(--f-body);color:#ced9d2}',
 '.pa1-education{padding-left:23px;border-left:2px dashed #61776e}',
+'.pa1-snd{position:absolute;right:28px;top:20px;width:52px;height:52px;border:0;border-radius:50%;background:rgba(0,0,0,.35);font-size:24px;line-height:1;cursor:pointer;opacity:.6;z-index:5}.pa1-snd:hover{opacity:1}',
 '.pa1.static .rv,.pa1.reduced .rv{opacity:1;animation:none}.pa1.reduced *{animation:none!important;transition:none!important}',
 '@keyframes pa-grad{to{background-position:-220% 0}}',
 
@@ -200,6 +201,23 @@ Deck.registerSlide('title', {
       '<p class="pa1-experience">Ex-Engineering Manager, Child Safety<br>Messenger &amp; Instagram</p>' +
       '<p class="pa1-education">MSc in Software Engineering from Oxford<br>MA Islamic Studies</p></div>';
     go(r, ctx);
+    if (ctx.static || Deck.mode === 'presenter') return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pa1-snd pe'; b.setAttribute('data-noadvance', ''); b.textContent = '\uD83D\uDD07';
+    b.title = 'Play / stop the dhikr'; r.appendChild(b); el.__snd = { b: b };
+  },
+  /* 'La ilaha illallah' (media/audio/title-dhikr.mp3, 18 s cut from youtube.com/watch?v=f4NvSYfKavk, Shaykh Hasan Ali) loops while the first
+     slide is up. Browsers refuse sound before a click or key press, so then it starts on the first one; the speaker button toggles it. */
+  enter: function (el, ctx) {
+    var s = el.__snd; if (!s || ctx.static) return;
+    var a = new Audio('media/audio/title-dhikr.mp3?v=2'), off = false, alive = true; a.loop = true; a.volume = 0.3;
+    function icon() { s.b.textContent = a.paused ? '\uD83D\uDD07' : '\uD83D\uDD0A'; }
+    function play() { if (!alive || off || !a.paused) return; var p = a.play(); if (p && p.then) p.then(function () { if (!alive) a.pause(); icon(); }).catch(function () {}); }
+    function gesture(e) { if (e.target !== s.b) play(); }
+    a.addEventListener('play', icon); a.addEventListener('pause', icon);
+    s.b.onclick = function () { if (a.paused) { off = false; play(); } else { off = true; a.pause(); } s.b.blur(); };
+    document.addEventListener('pointerdown', gesture, true); document.addEventListener('keydown', gesture, true);
+    play();
+    ctx.onLeave(function () { alive = false; a.pause(); document.removeEventListener('pointerdown', gesture, true); document.removeEventListener('keydown', gesture, true); });
   }
 });
 
