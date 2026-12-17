@@ -20,7 +20,7 @@ Deck.only = [
   'three-things', 'less-exciting-games', 'musli-minecraft', 'harm-intro', 'lost-screen-memorial', 'kayleigh-haywood',
   'meet-susan', 'susan-tricked', 'susan-blackmailed', 'photo-spot-the-risk',
   'photo-how-about-now', 'never-alone', 'night-contact-abuse', 'audree-trap', 'ai-intro',
-  'ai-sewell', 'ai-juliana', 'ai-realistic', 'protect-intro',
+  'ai-juliana', 'ai-realistic', 'protect-intro',
   'tech-free-zones', 'safe-screen-time', 'protection-threats', 'kahf-browser-hero',
   'kahfguard-website', 'wa-privacy',
   'yscam-dad-new-number', 'yscam-free-prize-sms', 'yscam-vote-for-me', 'yscam-stranger-dm',

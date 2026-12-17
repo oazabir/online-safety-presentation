@@ -2,7 +2,7 @@
    part-k.js - 'audree-trap' (all three versions, after 'night-contact-abuse'; own notes in each notes file):the story of Audree, 13, Kentucky (died 2024),
    told as three phones side by side: Roblox -> TikTok -> Discord. Each click brings in the next phone with the hand-off line
    that moved her there; then the ultimatum, with the help / allegations footer.
-     click 1  TikTok phone      click 2  Discord phone      click 3  the ultimatum (phones fade)
+     click 1  TikTok phone      click 2  Discord phone      click 3  the ultimatum (phones fade)      click 4  "December 2024: Audree died" (the Child version says "died", never "suicide")
    The chats are ILLUSTRATIONS of the pattern with an invented child ("pixel_kid09"); they are not Audree's messages and the
    slide says so. No method of death, no shooter names, no real chat. Sources: CBS News (12 Jan 2026), WORLD (19 Nov 2026).
    Back undoes every build. Draws the end state when ctx.static (overview / presenter thumbnails).
@@ -189,13 +189,22 @@ addCss('ak-css', [
   '.ak.k3 .ak-col{opacity:.12;filter:blur(3px);--tx:0px;--s:.96}.ak.k3 .ak-ar,.ak.k3 .ak-il{opacity:0}',
   '.ak-il{transition:opacity .6s}',
   '.ak.k3 .ak-ul{opacity:1;transform:none}',
+  /* the last build: the ultimatum gives way to one plain line */
+  '.ak-end{position:absolute;left:200px;right:200px;top:330px;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1s .5s,transform 1.1s .5s var(--ease);pointer-events:none}',
+  '.ak-end small{display:block;font:700 30px/1 var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:#ff8a8a}',
+  '.ak-end b{display:block;margin-top:34px;font:600 112px/1.08 var(--f-display);letter-spacing:-.02em;color:#fff}',
+  '.ak-end b em{font-style:italic;color:#ff6b6b}',
+  '.ak-end span{display:block;margin-top:30px;font:500 44px/1.2 var(--f-body);color:var(--muted)}',
+  '.ak.k4 .ak-ul{opacity:0;transform:scale(.97);transition-delay:0s}',
+  '.ak.k4 .ak-end{opacity:1;transform:none}',
+  '.ak.rm .ak-end{transition:none!important}',
   '.ak-ft{position:absolute;left:120px;right:120px;bottom:104px;text-align:center;font:400 21px/1.4 var(--f-body);color:var(--muted);opacity:0;transition:opacity .8s .6s}',
   '.ak.k3 .ak-ft{opacity:1}'
 ]);
 
 Deck.insertSlide({
   after: 'night-contact-abuse', id: 'audree-trap', title: 'Audree: from a game to a trap', section: 'grooming',
-  tr: { type: 'fade', ms: 900 }, loop: false, calm: true, steps: 3,
+  tr: { type: 'fade', ms: 900 }, loop: false, calm: true, steps: 4,
   render: function (el, ctx) {
     var r = h('div', 'ak', el), kid = Deck.edition === 'child';   /* Child version (ages 10-12): no "suicide" on screen, and a tell-an-adult footer instead of the lawsuit */
     if (ctx.reduced) r.classList.add('rm');
@@ -230,12 +239,14 @@ Deck.insertSlide({
         '</div>' +
         '<div class="ak-di">Message @Kai_x</div>' +
       '</div>');
+    h('div', 'ak-end', r,
+      '<small>December 2024</small><b>' + (kid ? 'Audree died.' : 'Audree died by <em>suicide</em>.') + '</b><span>She was 13 years old.</span>');
     h('div', 'ak-ft', r, kid
       ? 'If anything online scares or upsets you, tell a trusted adult. Always, even if someone told you to keep it secret.'
       : 'Her mother is suing Roblox, Discord and TikTok; these are allegations. If you or your child are struggling, tell a trusted adult or call your local crisis line today.');
     var box = h('div', 'chips', r); SRC.forEach(function (u) { box.appendChild(Deck.sourceChip(u)); });
     el.__ak = r;
-    if (ctx.static) { for (var k = 0; k <= 3; k++) r.classList.add('k' + k); }
+    if (ctx.static) { for (var k = 0; k <= 4; k++) r.classList.add('k' + k); }
     else if (ctx.reduced) r.classList.add('k0');
   },
   enter: function (el, ctx) {
@@ -248,7 +259,7 @@ Deck.insertSlide({
 
 function set(r, k) {
   if (!r) return;
-  for (var n = 1; n <= 3; n++) r.classList.toggle('k' + n, k >= n);
+  for (var n = 1; n <= 4; n++) r.classList.toggle('k' + n, k >= n);
   r.classList.add('k0');
 }
 })();
