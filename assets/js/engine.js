@@ -67,6 +67,12 @@ function buildList() {
     });
   }
   pending.forEach(function (sp) { console.warn('insertSlide: unknown anchor', sp.after, 'for', sp.id); });
+  if (Deck.move) Object.keys(Deck.move).forEach(function (id) {   // edition reorder (custom/child.js): {slideId: placeAfterSlideId}
+    var i = list.findIndex(function (x) { return x.key === id; }); if (i < 0) return;
+    var o = list.splice(i, 1)[0], j = list.findIndex(function (x) { return x.key === Deck.move[id]; });
+    if (j < 0) { list.splice(i, 0, o); return; }
+    o.section = list[j].section; list.splice(j + 1, 0, o);
+  });
   if (Deck.only) list.forEach(function (s) { if (Deck.only.indexOf(s.key) < 0) s.hidden = true; });   // edition filter (custom/teen.js, custom/child.js)
   var ids = {}, num = 0;
   list.forEach(function (s, i) {

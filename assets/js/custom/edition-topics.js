@@ -37,7 +37,7 @@ var ITEMS = {
     ? ['Sneaky tactics to hook you', 'Videos made to hook you', 'Shorts, slowed down', 'How games are made addictive', 'Fortnite and Roblox', 'Two rules before any game']
     : ['Meet dopamine', 'Videos made to hook you', 'Shorts, slowed down', 'How games are made addictive', 'Fortnite and Roblox', 'Two rules before any game'],
   'treat-intro': ['Three things that hook you', 'Choose safer games'],
-  'harm-intro': ['The Lost Screen Memorial', 'Kayleigh’s story', 'Meet “Susan”', 'Think before you send', 'Never alone online', 'Audree’s story'],
+  'harm-intro': ed === 'child' ? ['What kids say went wrong online', 'The risks kids face', 'The Lost Screen Memorial', 'Kayleigh’s story', 'Meet “Susan”', 'Think before you send', 'Never alone online', 'Audree’s story'] : ['The Lost Screen Memorial', 'Kayleigh’s story', 'Meet “Susan”', 'Think before you send', 'Never alone online', 'Audree’s story'],
   'protect-intro': ['Tech-free zones', 'Safe screen time', 'A safer browser', 'Apps that block harm', 'WhatsApp privacy', 'Spot the scam']
 };
 

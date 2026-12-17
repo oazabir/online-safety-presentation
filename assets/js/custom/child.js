@@ -27,6 +27,8 @@ Deck.only = [
   'yscam-easy-money', 'yscam-game-login-email', 'scam-fake-captcha',
   'remember-this'
 ];
+/* In this version the DQ Institute report opens the Strangers and Grooming chapter (right after its intro slide), followed by kids-online-risks. */
+Deck.move = { 'dq-institute-report': 'harm-intro', 'kids-online-risks': 'dq-institute-report' };
 /* Susan chat (susan-tricked, and susan-blackmailed which repeats it scrolled up): wording for 10-12 year olds. Same lesson
    (a fake friend, a threat, "don't tell your parents", a demand for more photos), nothing sexual. Bubble sizes are unchanged,
    so keep each line about as long as the one it replaces. */

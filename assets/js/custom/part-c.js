@@ -673,6 +673,22 @@ Deck.registerSlide('roblox-strangers', {
     }).join(' '));
     q.style.left = '175px'; q.style.top = '40px'; q.style.width = '1580px';
     if (!ctx.static && !cameBack) { void q.offsetWidth; q.classList.add('go'); }
+    /* white disc over the arrested man's backside in the clip (media10.mp4, 1280x720 box at 19.428%/27.835%) */
+    var cv = h('div', '', el), D = 176;   // disc diameter (stage px)
+    cv.style.cssText = 'position:absolute;width:' + D + 'px;height:' + D + 'px;margin:' + (-D / 2) + 'px 0 0 ' + (-D / 2) + 'px;border-radius:50%;background:#fff;pointer-events:none;z-index:5;display:' + (ctx.static ? 'block' : 'none');
+    // the camera drifts during the arrest scene, so follow him: centre of the blue shorts per 0.1 s from 5.9 s (x,y in the clip's 640x360 frame)
+    var TR = [[396,148],[395,151],[390,154],[388,155],[380,159],[377,162],[373,165],[370,169],[369,171],[368,173],[368,175],[368,177],[366,179],[365,181],[365,185],[364,187],[362,192]];
+    function place(t) {
+      var f = Math.max(0, Math.min(TR.length - 1.001, (t - 5.9) * 10)), k = Math.floor(f), u = f - k;
+      var x = TR[k][0] + (TR[k + 1][0] - TR[k][0]) * u - 6, y = TR[k][1] + (TR[k + 1][1] - TR[k][1]) * u - 6;
+      cv.style.left = (373 + 2 * x) + 'px'; cv.style.top = (300.6 + 2 * y) + 'px';
+    }
+    place(99);
+    /* only while the arrest scene is on screen (the clip changes scene at about 5.9 s) */
+    if (!ctx.static) ctx.interval(function () {
+      var vid = (el.closest('.slide') || el).querySelector('video'); if (!vid) return;
+      cv.style.display = vid.currentTime >= 5.85 ? 'block' : 'none'; place(vid.currentTime);
+    }, 40);
   }
 });
 
